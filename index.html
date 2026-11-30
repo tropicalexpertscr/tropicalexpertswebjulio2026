@@ -562,6 +562,7 @@ font-size:.72rem;color:var(--muted-2);margin-left:auto}
 .ftr a,.ftr li{font-size:.9rem;color:var(--muted);transition:color .2s}
 .ftr a:hover{color:var(--brass-hi)}
 .app-btn{margin-top:16px}
+.app-btn--top{margin-top:0;align-self:flex-start}
 .ftr-logo{width:210px;height:auto;display:block;margin:0 0 16px;opacity:.95}
 .ftr-bot{margin-top:38px;padding-top:22px;border-top:1px solid var(--ink-4);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted-2)}
 
@@ -1237,6 +1238,10 @@ a.soc:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateY
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.5 11.4v2a1.3 1.3 0 0 1-1.5 1.3A13 13 0 0 1 1.3 3 1.3 1.3 0 0 1 2.6 1.5h2a1.3 1.3 0 0 1 1.3 1.2c.1.7.2 1.3.5 1.9a1.3 1.3 0 0 1-.3 1.4l-.8.8a10.7 10.7 0 0 0 4 4l.8-.8a1.3 1.3 0 0 1 1.4-.3c.6.2 1.2.4 1.9.5a1.3 1.3 0 0 1 1.1 1.2z"/></svg>
           <span data-tel="1">+506 8486 7057</span>
         </a>
+        <button type="button" class="btn btn--ghost btn--sm app-btn app-btn--top" id="appBtnTop">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1.6v8.4M4.6 7.2 8 10.6l3.4-3.4M2.4 12.2v1.1a1.1 1.1 0 0 0 1.1 1.1h9a1.1 1.1 0 0 0 1.1-1.1v-1.1"/></svg>
+          <span data-i18n="ft.install" data-es="Instalar la app">Install the app</span>
+        </button>
         <div class="cur-row" id="curRow" role="group" aria-label="Moneda"></div>
         <div class="lang" role="group" aria-label="Idioma / Language">
           <button type="button" data-lang="es" aria-pressed="true">ES</button>
@@ -6399,7 +6404,7 @@ const MSG = {
       });
     }
     let instalador = null;
-    const appBtn = $("#appBtn");
+    const appBtns = $$(".app-btn");
     /* aviso de viaje de última hora */
     $("#urgX").addEventListener("click", cerrarUrgente);
     $("#urgScrim").addEventListener("click", cerrarUrgente);
@@ -6469,7 +6474,7 @@ const MSG = {
       instalador = e;
     });
 
-    if(appBtn){
+    appBtns.forEach(appBtn => {
       if(yaInstalada()) appBtn.hidden = true;
       appBtn.addEventListener("click", async () => {
         if(instalador){
@@ -6480,7 +6485,7 @@ const MSG = {
         }
         abrirComo();
       });
-    }
+    });
 
     if(appScrim) appScrim.addEventListener("click", cerrarComo);
     const appX = $("#appHowX"), appOk = $("#appHowOk");
@@ -6491,7 +6496,7 @@ const MSG = {
     window.addEventListener("appinstalled", () => {
       instalador = null;
       cerrarComo();
-      if(appBtn) appBtn.hidden = true;
+      appBtns.forEach(b => { b.hidden = true; });
     });
 
     const wa = waLink(MSG[LANG].hi);
