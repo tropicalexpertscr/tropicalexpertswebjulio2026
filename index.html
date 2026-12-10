@@ -109,6 +109,22 @@ html body a.btn--wa,html body a.hdr-wa{background:transparent!important;border:1
 html body a.btn--wa:hover,html body a.hdr-wa:hover{background:rgba(76,199,126,.10)!important;color:#A6E8BF!important}
 html body a.btn--wa svg,html body a.hdr-wa svg,html body a.hdr-wa span{color:#7FD9A2!important;fill:#7FD9A2!important;filter:none!important}
 </style>
+<style id="p38-continuar">
+/* p38: continuar con otro viaje, más visible (dorado) y el del carrito late 3 veces al abrir */
+.q-chain,.hx-finder .q-chain{border:1.5px solid #E8C44A!important;background:rgba(232,196,74,.08)!important;color:#F5D98B!important}
+.q-chain:hover{background:rgba(232,196,74,.16)!important}
+#cartNext{border:1.5px solid #E8C44A!important;background:rgba(232,196,74,.10)!important;color:#F5D98B!important;font-weight:700}
+#cartNext:hover{background:rgba(232,196,74,.18)!important}
+#cartNext.cn-run{animation:cnRing 1.5s ease-out 2.6s 2}
+@keyframes cnRing{0%{box-shadow:0 0 0 0 rgba(232,196,74,.75)}70%{box-shadow:0 0 0 10px rgba(232,196,74,0)}100%{box-shadow:0 0 0 0 rgba(232,196,74,0)}}
+#teToast{position:fixed;left:16px;right:16px;margin:0 auto;width:fit-content;max-width:460px;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateY(20px);z-index:90;
+  display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:12px;background:#1F1A12;border:1px solid #E8C44A;color:#F3EBDD;
+  font-size:.92rem;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#teToast.on{opacity:1;transform:translateY(0);pointer-events:auto}
+#teToast button{flex-shrink:0;background:none;border:0;color:#F5D98B;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px}
+@media (max-width:560px){#teToast{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px));transform:translateY(-20px)}#teToast.on{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#cartNext.cn-run{animation:none}#teToast{transition:none}}
+</style>
 <style id="p35-pago">
 /* p35: botones de pagar en anaranjado (carrito y formulario), igual que el de la portada: late y brilla al abrir y luego queda quieto */
 #cartPay.bk-go,#bSend.bk-go{position:relative;overflow:hidden;background:linear-gradient(180deg,#EC7A1C 0%,#D95F0E 55%,#C24E0A 100%)!important;
@@ -2666,6 +2682,7 @@ a.soc:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateY
   </div>
   <div class="cart-body" id="cartBody"></div>
   <div class="cart-f">
+    <div id="cartNextBox"></div>
     <div class="cart-tot">
       <span data-i18n="c.total" data-es="Total">Total</span><b id="cartTot">$0</b>
     </div>
@@ -5219,6 +5236,7 @@ const MSG = {
   let qShowAll = false;                       // "ver todas las opciones" (más equipaje o vehículo más grande)
   const capDeVeh = k => +(CFG.vehiculos[k] || {}).cap || 0;
   function pintarPax(){
+    try{ pintarChain(); }catch(e){}
     const a = $("#qPaxA"), k = $("#qPaxK");
     if(a) a.textContent = String(QPAX.a);
     if(k) k.textContent = String(QPAX.k);
@@ -5281,7 +5299,7 @@ const MSG = {
         more.textContent = L ? "¿Mucho equipaje o tablas de surf? Ver vehículos más grandes" : "Lots of luggage or surfboards? See larger vehicles";
       }
     }
-    $("#qChain").textContent = (L ? "Continuar desde " : "Continue from ") + placeName(r.to) + "  →";
+    pintarChain();
     pintarVip();
     $("#qWa").href = waLink(quoteText());
   }
@@ -5302,9 +5320,55 @@ const MSG = {
     $("#qStep1").style.display = "";
     lastRoute = null;
   }
-  /* Encadena el siguiente tramo: el destino de este pasa a ser el origen del que sigue. */
+  /* p38: ¿el viaje que está viendo ya está en el carrito (sin fecha todavía)? */
+  function viajeEnCarrito(r){ return !!r && CART.some(t => t.from === r.from && t.to === r.to); }
+  /* vehículo recomendado: el más pequeño donde cabe el grupo (null si no cabe en ninguno) */
+  function vehRecomendado(){ const n = QPAX.a + QPAX.k; return Object.keys(CFG.vehiculos).sort((a,b) => capDeVeh(a) - capDeVeh(b)).find(k => capDeVeh(k) >= n) || null; }
+  function pintarChain(){
+    const b = $("#qChain"), r = lastRoute; if(!b || !r) return;
+    const L = LANG === "es", ya = viajeEnCarrito(r) || !vehRecomendado() || CART.length >= 12;
+    b.textContent = (ya ? (L ? "Continuar desde " : "Continue from ")
+                        : (L ? "Agregar y continuar desde " : "Add & continue from ")) + placeName(r.to) + "  →";
+  }
+  /* p38: aviso corto abajo de la pantalla */
+  function crearToast(){
+    let el = document.getElementById("teToast");
+    if(!el){ el = document.createElement("div"); el.id = "teToast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
+    return el;
+  }
+  if(document.body) crearToast(); else document.addEventListener("DOMContentLoaded", crearToast);
+  function cerrarToast(){ const el = document.getElementById("teToast"); if(el){ el.classList.remove("on"); clearTimeout(el._t); } }
+  /* aviso con «Deshacer»: quita el viaje recién agregado */
+  function avisoCorto(txt, deshacer){
+    const el = crearToast(), L = LANG === "es";
+    el.innerHTML = "";
+    const sp = document.createElement("span"); sp.textContent = txt; el.appendChild(sp);
+    if(deshacer){
+      const b = document.createElement("button"); b.type = "button"; b.textContent = L ? "Deshacer" : "Undo";
+      b.addEventListener("click", () => { deshacer(); cerrarToast(); });
+      el.appendChild(b);
+    }
+    el.classList.add("on");
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 5000);
+  }
+  /* Encadena el siguiente tramo: el destino de este pasa a ser el origen del que sigue.
+     p38: si este viaje todavía no está en el carrito, primero lo agrega con el vehículo recomendado
+     (el más pequeño donde cabe el grupo) y lo avisa; así no se pierde al seguir con el siguiente. */
   function chainNext(){
     const r = lastRoute; if(!r) return;
+    if(!viajeEnCarrito(r) && CART.length < 12){
+      const rec = vehRecomendado();
+      if(rec){
+        const antes = CART.length;
+        addTripFromQuote(rec, true);
+        if(CART.length > antes){
+          const t = CART[CART.length-1], L = LANG === "es";
+          avisoCorto((L ? "✓ Agregado al carrito: " : "✓ Added to your trip: ") + placeName(r.from) + " → " + placeName(r.to) +
+                     " · " + CFG.vehiculos[rec].nombre + " · " + money(t.usd),
+                     () => { const i = CART.indexOf(t); if(i >= 0) removeTrip(i); });
+        }
+      }
+    }
     chainFrom(r.to, hotelEscogido("to", r.to));
   }
   /* El destino del último viaje pasa a ser el origen del siguiente (también desde el carrito). */
@@ -5684,10 +5748,10 @@ const MSG = {
       if(fa) fa.value = String(QPAX.a);
       if(fk) fk.value = String(QPAX.k);
       const sb = $("#bSeats"); if(sb) sb.hidden = QPAX.k < 1; }
-    recalcCart(); saveCart(); renderCart(); if(!directo) openCart();
+    recalcCart(); saveCart(); renderCart(); pintarChain(); if(!directo) openCart();
     try{ const it = CART[CART.length-1]; gtag('event','add_to_cart',{currency:'USD', value:Number(it.usd)||0, items:[{item_id:String(r.id||''), item_name:(r.from+' - '+r.to), item_variant:vehKey, price:Number(it.usd)||0, quantity:1}]}); }catch(e){}
   }
-  function removeTrip(i){ CART.splice(i,1); saveCart(); renderCart(); renderBTrips(); }
+  function removeTrip(i){ CART.splice(i,1); saveCart(); renderCart(); renderBTrips(); pintarChain(); }
 
   function cartTotal(){ return CART.reduce((a,t) => a + t.usd, 0); }
 
@@ -5697,6 +5761,7 @@ const MSG = {
     $("#cartN").textContent = CART.length;
     $("#cartN").classList.toggle("on", CART.length > 0);
     if(!CART.length){
+      { const nb = $("#cartNextBox"); if(nb) nb.innerHTML = ""; }
       body.innerHTML = '<div class="cart-empty">' +
         '<svg width="42" height="42" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5h2.2l2 9.6h9.3l1.8-6.9H5"/><circle cx="7.5" cy="16" r="1.4"/><circle cx="14.5" cy="16" r="1.4"/></svg>' +
         "<p>" + (L ? "Todavía no ha agregado ningún viaje.<br>Busque su ruta y agréguela aquí."
@@ -5715,7 +5780,8 @@ const MSG = {
           "</span><b>" + money(t.usd) + "</b></div></div>";
       }).join("");
       const ult = CART[CART.length-1].to;
-      body.innerHTML += '<button type="button" class="btn btn--ghost" id="cartNext" style="width:100%;margin-top:6px">' +
+      const nb = $("#cartNextBox");
+      if(nb) nb.innerHTML = '<button type="button" class="btn btn--ghost" id="cartNext" style="width:100%;margin:0 0 16px">' +
         (L ? "+ Agregar otro viaje desde " : "+ Add another trip from ") + placeName(ult) + "  →</button>";
       body.querySelectorAll(".trip-x").forEach(b =>
         b.addEventListener("click", () => removeTrip(+b.dataset.i)));
@@ -5752,7 +5818,8 @@ const MSG = {
 
   /* p35: reinicia el latido del botón de pagar cada vez que se muestra */
   function latir(el){ if(!el) return; el.classList.remove("bk-run"); void el.offsetWidth; el.classList.add("bk-run"); }
-  function openCart(){ $("#cart").classList.add("open"); $("#scrim").classList.add("open"); latir($("#cartPay")); }
+  function openCart(){ cerrarToast(); $("#cart").classList.add("open"); $("#scrim").classList.add("open"); latir($("#cartPay"));
+    const cn = $("#cartNext"); if(cn){ cn.classList.remove("cn-run"); void cn.offsetWidth; cn.classList.add("cn-run"); } }
   function closeCart(){ $("#cart").classList.remove("open"); $("#scrim").classList.remove("open"); }
 
   /* ---------- ventana de reserva ---------- */
