@@ -103,6 +103,63 @@ html body .wa{background:linear-gradient(180deg,#22B35B 0%,#168A45 100%)!importa
 @keyframes qNeed{0%{box-shadow:0 0 0 0 rgba(236,122,28,.75)}100%{box-shadow:0 0 0 10px rgba(236,122,28,0)}}
 @media (prefers-reduced-motion:reduce){.q-need{animation:none}}
 </style>
+<style id="p35-pago">
+/* p35: botones de pagar en anaranjado (carrito y formulario), igual que el de la portada: late y brilla al abrir y luego queda quieto */
+#cartPay.bk-go,#bSend.bk-go{position:relative;overflow:hidden;background:linear-gradient(180deg,#EC7A1C 0%,#D95F0E 55%,#C24E0A 100%)!important;
+  border:1px solid #F2A04A!important;color:#fff!important;min-height:52px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-display);text-transform:uppercase!important;letter-spacing:.07em!important;font-size:1.08rem;font-weight:700;
+  line-height:1.15;text-shadow:0 1px 2px rgba(90,35,0,.45);box-shadow:0 8px 26px rgba(217,95,14,.45)}
+#cartPay.bk-go:hover,#bSend.bk-go:hover{filter:brightness(1.07)}
+#cartPay.bk-go::before,#bSend.bk-go::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.7) 50%,rgba(255,255,255,0) 100%);transform:skewX(-18deg)}
+#cartPay.bk-go.bk-run,#bSend.bk-go.bk-run{animation:bkRing 1.7s ease-out .5s 4}
+#cartPay.bk-go.bk-run::before,#bSend.bk-go.bk-run::before{animation:bkShine 1.4s ease-in-out .9s 3}
+#bSend.bk-go:disabled{filter:grayscale(.35);opacity:.75}
+#bookForm .q-cta #bSend{flex:1 1 100%}
+@media (max-width:400px){#cartPay.bk-go,#bSend.bk-go{font-size:.95rem;letter-spacing:.03em!important;padding-inline:10px}}
+/* WhatsApp del carrito: una línea pequeña, como Travesía (para rutas especiales o dudas) */
+.cart-wa{display:block;text-align:center;font-size:.84rem;line-height:1.45;color:#4CC77E;text-decoration:none;padding:4px 4px 0}
+.cart-wa:hover{text-decoration:underline}
+/* Tarjetas de servicio en el pago: Estándar marcado y destacado; VIP opcional y suave */
+.bsvc{margin:0 0 18px}
+.bsvc-t{font-family:var(--f-cond);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--muted);margin:0 0 10px}
+.bsvc-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bsvc-o{position:relative;display:block;cursor:pointer;border:1px solid var(--ink-4);border-radius:12px;padding:13px 13px 11px;
+  background:var(--ink-2);opacity:.78;transition:opacity .2s,border-color .2s,background .2s}
+.bsvc-o:hover{opacity:.95}
+.bsvc-o input{position:absolute;top:13px;right:12px;width:18px;height:18px;margin:0;accent-color:#EC7A1C}
+.bsvc-o b{display:block;color:var(--bone);font-size:.98rem;padding-right:24px;line-height:1.25}
+.bsvc-p{display:block;font-size:.84rem;font-weight:600;color:#EC9A4A;margin:3px 0 8px}
+.bsvc-o ul{list-style:none;margin:0;padding:0;font-size:.78rem;line-height:1.4;color:var(--muted)}
+.bsvc-o li{padding-left:15px;position:relative;margin-top:3px}
+.bsvc-o li::before{content:"\2713";position:absolute;left:0;color:#EC7A1C}
+.bsvc-o.on{opacity:1;border:2px solid #EC7A1C;padding:12px 12px 10px;background:linear-gradient(165deg,rgba(236,122,28,.14),var(--ink-2) 65%)}
+.bsvc-o.on input{top:12px;right:11px}
+.bsvc-o:focus-within{outline:2px solid #F2A04A;outline-offset:2px}
+@media (max-width:360px){.bsvc-g{grid-template-columns:1fr}}
+/* VIP por viaje (solo cuando hay 2 o más viajes): opcional y sin brillo */
+#bTrips.uno .btrip-vip{display:none}
+#bTrips .btrip-vip{border:1px solid var(--ink-4)!important;background:transparent!important;box-shadow:none!important;padding:10px 12px!important}
+#bTrips .btrip-vip span b{color:var(--bone)!important}
+#bTrips .btrip-vip span b::before{content:none}
+#bTrips .btrip-vip em{background:none!important;color:var(--brass-hi)!important;box-shadow:none!important;padding:0!important;font-weight:600}
+/* VIP del buscador: opcional y suave (sin brillo); si lo agregan, se marca en anaranjado */
+.q-vip,.hx-finder .q-vip{border:1px solid rgba(255,224,138,.35)!important;background:transparent!important;box-shadow:none!important}
+.q-vip:hover{box-shadow:none!important;border-color:rgba(255,224,138,.6)!important}
+.q-vip b::before{text-shadow:none!important}
+.q-vip-chk{border-color:rgba(255,224,138,.55)!important}
+.q-vip[aria-pressed="true"]{border-color:#EC7A1C!important;background:rgba(236,122,28,.10)!important;box-shadow:none!important}
+.q-vip[aria-pressed="true"] .q-vip-chk{background:#EC7A1C!important;border-color:#F2A04A!important}
+/* Portada, «Dos formas de viajar»: VIP sin brillo y Estándar con borde anaranjado */
+.tiers .tier.tier--vip{border-color:rgba(255,224,138,.45)!important;box-shadow:0 18px 40px rgba(0,0,0,.35)!important}
+.tiers .tier--vip .tier-badge{display:none}
+.tiers .tier:not(.tier--vip){order:-1}
+.tiers .tier--vip .tier-price{background:none!important;color:var(--brass-hi)!important;padding:0!important;box-shadow:none!important;font-weight:400!important}
+.tiers .tier:not(.tier--vip){border:1.5px solid #EC7A1C;box-shadow:0 0 0 1px rgba(236,122,28,.18),0 18px 40px rgba(0,0,0,.35)}
+.tier .tier-cta[data-tier="std"].btn--solid{background:linear-gradient(180deg,#EC7A1C 0%,#D95F0E 55%,#C24E0A 100%);border-color:#F2A04A;color:#fff}
+.tier .tier-cta[data-tier="std"].btn--solid:hover{filter:brightness(1.07)}
+@media (prefers-reduced-motion:reduce){#cartPay.bk-go,#cartPay.bk-go::before,#bSend.bk-go,#bSend.bk-go::before{animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -2053,7 +2110,7 @@ a.soc:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateY
           <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8.4 6.2 12.6 14 4.4"/></svg><span><b data-i18n="s.vip6a" data-es="Recomendaciones personalizadas">Personalised recommendations</b> <span data-i18n="s.vip6b" data-es="de restaurantes y actividades">for restaurants and activities</span></span></li>
           <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8.4 6.2 12.6 14 4.4"/></svg><span><b data-i18n="s.vip7a" data-es="Todo lo del Estándar">Everything in Standard</b> <span data-i18n="s.vip7b" data-es="+ más. ¿Más tiempo? Cada hora adicional cuesta $35">+ more. Need more time? Each extra hour is $35</span></span></li>
         </ul>
-        <button type="button" class="btn btn--solid tier-cta" data-tier="vip"><span data-i18n="s.vipCta" data-es="Cotizar en VIP">Get a VIP quote</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11"/></svg></button>
+        <button type="button" class="btn btn--ghost tier-cta" data-tier="vip"><span data-i18n="s.vipCta" data-es="Cotizar en VIP">Get a VIP quote</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11"/></svg></button>
         <p class="tier-ideal"><b data-i18n="s.ideal" data-es="Ideal para">Ideal for</b><span data-i18n="s.vipIdeal" data-es=" · Lunas de miel, familias y viajes inolvidables"> · Honeymoons, families and unforgettable trips</span></p>
       </article>
       <article class="tier">
@@ -2068,7 +2125,7 @@ a.soc:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateY
           <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8.4 6.2 12.6 14 4.4"/></svg><span><b data-i18n="s.std6a" data-es="WiFi y agua embotellada">WiFi and bottled water</b> <span data-i18n="s.std6b" data-es="a bordo">on board</span></span></li>
           <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8.4 6.2 12.6 14 4.4"/></svg><span><b data-i18n="s.std7a" data-es="Sillas para niños gratis,">Free child seats,</b> <span data-i18n="s.std7b" data-es="a solicitud">on request</span></span></li>
         </ul>
-        <button type="button" class="btn btn--ghost tier-cta" data-tier="std"><span data-i18n="s.stdCta" data-es="Cotizar en Estándar">Get a Standard quote</span><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 9h13M11 5l4 4-4 4"/></svg></button>
+        <button type="button" class="btn btn--solid tier-cta" data-tier="std"><span data-i18n="s.stdCta" data-es="Cotizar en Estándar">Get a Standard quote</span><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 9h13M11 5l4 4-4 4"/></svg></button>
         <p class="tier-ideal"><b data-i18n="s.ideal" data-es="Ideal para">Ideal for</b><span data-i18n="s.stdIdeal" data-es=" · Traslados de aeropuerto y horarios ajustados"> · Airport transfers and tight schedules</span></p>
       </article>
     </div>
@@ -2518,6 +2575,7 @@ a.soc:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateY
 
         <form id="bookForm" novalidate>
           <p class="hint b-antic" data-i18n="bk.antic" data-es="La reserva en línea se hace con al menos 12 horas de anticipación; de diciembre a abril y en julio, cuando la demanda sube, conviene hacerlo con varios días. ¿Su viaje sale en menos de 12 horas? Escríbanos por WhatsApp y le confirmamos en minutos si tenemos unidad.">Online booking needs at least 12 hours' notice; from December to April and in July, when demand rises, a few days ahead is wise. Leaving in under 12 hours? Message us on WhatsApp and within minutes we confirm whether a vehicle is available.</p>
+          <div class="bsvc" id="bSvc" hidden></div>
           <div id="bTrips"></div>
           <div class="b-empty" id="bEmpty" hidden>
             <p data-i18n="bk.empty" data-es="Todavía no ha agregado ningún viaje. Busque su ruta en el buscador, escoja el vehículo y agréguelo.">You have not added a trip yet. Search your route, choose the vehicle and add it.</p>
@@ -2582,8 +2640,7 @@ a.soc:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateY
           <p class="b-total-sub" data-i18n="bk.totalSub" data-es="Precio final por vehículo, impuestos incluidos. El cobro se hace en dólares (USD); su banco aplica el tipo de cambio del día.">Final price per vehicle, taxes included. You are charged in US dollars (USD); your bank applies the day's exchange rate.</p>
 
           <div class="q-cta">
-            <button type="submit" class="btn btn--solid" id="bSend" data-i18n="bk.send" data-es="Reservar y recibir mi orden">Book and get my order</button>
-            <button type="button" class="btn btn--ghost" id="bMail" data-i18n="bk.mail" data-es="Enviar por correo">Send by email</button>
+            <button type="submit" class="btn btn--solid bk-go" id="bSend" data-i18n="bk.send" data-es="Reservar y recibir mi orden">Book and get my order</button>
           </div>
           <div class="ok-msg" id="bookOk"></div>
           <div class="order-box" id="orderBox" hidden></div>
@@ -2607,8 +2664,8 @@ a.soc:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateY
       <span data-i18n="c.total" data-es="Total">Total</span><b id="cartTot">$0</b>
     </div>
     <p class="cart-sub" id="cartSub"></p>
-    <button class="btn btn--solid" id="cartPay" data-i18n="c.pay" data-es="Reservar estos viajes">Book these trips</button>
-    <a class="btn btn--ghost" id="cartWa" href="#" target="_blank" rel="noopener" data-i18n="c.wa" data-es="Enviar por WhatsApp">Send via WhatsApp</a>
+    <button class="btn btn--solid bk-go" id="cartPay" data-i18n="c.pay" data-es="Reservar y pagar">Book &amp; pay</button>
+    <a class="cart-wa" id="cartWa" href="#" target="_blank" rel="noopener" data-i18n="c.wa" data-es="¿Ruta especial o una duda? Escríbanos por WhatsApp">Special request or question? Chat with us on WhatsApp</a>
   </div>
 </aside>
 
@@ -4670,7 +4727,7 @@ const I18N = {
   "bk.seat1":"Baby (0–12 months)","bk.seat2":"Convertible (1–4 yrs)","bk.seat3":"Booster (4–12 yrs)",
   "bk.total":"Total","bk.totalSub":"Final price per vehicle, taxes included. You are charged in US dollars (USD); your bank applies the day's exchange rate.",
   "q.helpText":"Can't find your trip in the search?","q.helpLink":"Message us on WhatsApp →",
-  "c.title":"Your trips","c.total":"Total","c.pay":"Book these trips","c.wa":"Send via WhatsApp",
+  "c.title":"Your trips","c.total":"Total","c.pay":"Book & pay","c.wa":"Special request or question? Chat with us on WhatsApp",
   "ab.eyebrow":"Our story","ab.h2a":"Meet the local experts, ","ab.h2b":"a 100% Costa Rican family",
   "ab.p1":"My name is Johnson Paniagua Berrocal, and Tropical Experts Costa Rica is the family company I founded in 2023 together with my wife and co-founder, Andrea Segura. We live in La Fortuna de San Carlos with our two daughters, at the foot of Arenal volcano, and from here we lead a team of professional drivers covering the whole country.",
   "ab.p2":"I have spent more than 21 years in tourism, working in all kinds of places: canopy guide at Sky Trek, rafting guide and naturalist guide. I then moved into five-star hotels such as Tabacón and Arenal Kioro, in guest reception, concierge and customer service, where I also trained new staff. I know what a traveler needs because I have worked in every link of their trip.",
@@ -4836,7 +4893,7 @@ const I18N = {
   "bk.pay1":"Visa · Mastercard · Amex","bk.pay2":"Secure payment by Tilopay","bk.pay3":"Free cancellation up to 48 h before",
   "ft.terms":"Terms & privacy","g.see":"See reviews","ft.install":"Install the app","app.t":"Install the app","app.sub":"It sits as an icon on your home screen and opens full screen, with no browser bar.","app.ok":"Got it","bk.country":"Card country","bk.zip":"Card billing ZIP / postal code","bk.errZip":"We need the card's postal code for the payment.",
   "bk.terms1":"I have read and accept the ","bk.terms2":"Terms and Conditions","bk.terms3":" — free cancellation up to 48 h before pick-up.",
-  "bk.errTerms":"Please tick the terms box to continue.","bk.sendCard":"Book and pay by card",
+  "bk.errTerms":"Please tick the terms box to continue.","bk.sendCard":"Book & pay by card",
   "bk.name":"Full name","bk.email":"Email","bk.phone":"WhatsApp","bk.route":"Route","bk.date":"Date",
   "bk.time":"Pick-up time","bk.vehicle":"Vehicle","bk.service":"Service","bk.std":"Standard","bk.vip":"Tropical Experts VIP (+$80)",
   "bk.flight":"Flight number","bk.pax":"Passengers","bk.notes":"Notes for the driver",
@@ -5604,7 +5661,7 @@ const MSG = {
   }
   function saveCart(){ try{ localStorage.setItem("te_cart", JSON.stringify(CART)); }catch(e){} }
 
-  function addTripFromQuote(vehKey){
+  function addTripFromQuote(vehKey, directo){
     const r = lastRoute; if(!r || !CFG.vehiculos[vehKey]) return;
     if(CART.length >= 12){   // el servidor acepta hasta 12 tramos por orden
       alert(LANG === "es" ? "Máximo 12 viajes por reserva. Termine esta reserva y haga otra para los demás viajes."
@@ -5621,7 +5678,7 @@ const MSG = {
       if(fa) fa.value = String(QPAX.a);
       if(fk) fk.value = String(QPAX.k);
       const sb = $("#bSeats"); if(sb) sb.hidden = QPAX.k < 1; }
-    recalcCart(); saveCart(); renderCart(); openCart();
+    recalcCart(); saveCart(); renderCart(); if(!directo) openCart();
     try{ const it = CART[CART.length-1]; gtag('event','add_to_cart',{currency:'USD', value:Number(it.usd)||0, items:[{item_id:String(r.id||''), item_name:(r.from+' - '+r.to), item_variant:vehKey, price:Number(it.usd)||0, quantity:1}]}); }catch(e){}
   }
   function removeTrip(i){ CART.splice(i,1); saveCart(); renderCart(); renderBTrips(); }
@@ -5687,7 +5744,9 @@ const MSG = {
     return t;
   }
 
-  function openCart(){ $("#cart").classList.add("open"); $("#scrim").classList.add("open"); }
+  /* p35: reinicia el latido del botón de pagar cada vez que se muestra */
+  function latir(el){ if(!el) return; el.classList.remove("bk-run"); void el.offsetWidth; el.classList.add("bk-run"); }
+  function openCart(){ $("#cart").classList.add("open"); $("#scrim").classList.add("open"); latir($("#cartPay")); }
   function closeCart(){ $("#cart").classList.remove("open"); $("#scrim").classList.remove("open"); }
 
   /* ---------- ventana de reserva ---------- */
@@ -5703,6 +5762,7 @@ const MSG = {
     m.classList.add("open");
     m.scrollTop = 0;
     document.body.style.overflow = "hidden";
+    latir($("#bSend"));
     setTimeout(() => {
       const n = $("#bName");
       if(n && !n.value && window.innerWidth > 860) n.focus();
@@ -5786,6 +5846,8 @@ const MSG = {
     const L = LANG === "es";
     const vacio = $("#bEmpty");
     if(vacio) vacio.hidden = CART.length > 0;
+    pintarServicio();
+    box.classList.toggle("uno", CART.length === 1);
     if(!CART.length){ box.innerHTML = ""; updateBTotal(); return; }
     const esc = escHtml;
     const horasOpts = h => [0,1,2,3,4].map(n =>
@@ -5838,7 +5900,7 @@ const MSG = {
     box.querySelectorAll("[data-vip]").forEach(c =>
       c.addEventListener("change", () => {
         CART[+c.dataset.vip].tier = c.checked ? "vip" : "std";
-        recalcCart(); saveCart(); renderCart(); refreshTripPrices();
+        recalcCart(); saveCart(); renderCart(); refreshTripPrices(); pintarServicio();
       }));
     /* Se guarda en cuanto escribe (input) y también al salir del campo (change),
        pero NUNCA se vuelve a dibujar el bloque: eso le borraría lo que va escribiendo. */
@@ -5850,9 +5912,12 @@ const MSG = {
         else CART[i][campo] = el.value;
         saveCart(); renderCart();
         if(campo === "date") pintarDisponibilidad();
+        if(campo === "date" || campo === "time") avisoTemprano(+el.dataset.i, el, 900);
       };
       el.addEventListener("input", guardar);
       el.addEventListener("change", guardar);
+      if(el.dataset.f === "date" || el.dataset.f === "time")
+        el.addEventListener("blur", () => avisoTemprano(+el.dataset.i, el, 0));
     });
     /* Llegó con &hotel=: escribe el nombre del hotel en la dirección de entrega (o de recogida si sale del hotel)
        de los viajes de esa zona, SOLO si el campo está vacío; usa el mismo evento «input» que cuando el cliente escribe. */
@@ -5865,6 +5930,39 @@ const MSG = {
     });
     pintarDisponibilidad();
     updateBTotal();
+  }
+  /* p35: «Escoja su servicio» en el pago, como Travesía. Estándar viene marcado y destacado;
+     VIP es opcional y se ve más suave. Escoger uno lo aplica a todos los viajes del carrito
+     (con 2 o más viajes, cada viaje conserva su casilla VIP para ajustarlo uno por uno). */
+  function pintarServicio(){
+    const box = $("#bSvc"); if(!box) return;
+    if(!CART.length){ box.hidden = true; box.innerHTML = ""; return; }
+    const L = LANG === "es";
+    const vips = CART.filter(t => t.tier === "vip").length;
+    const sel = vips === 0 ? "std" : (vips === CART.length ? "vip" : "");
+    const tarjeta = (val, titulo, precio, items) =>
+      '<label class="bsvc-o' + (sel === val ? " on" : "") + '"><input type="radio" name="bSvcR" value="' + val + '"' +
+      (sel === val ? " checked" : "") + '><b translate="no">' + titulo + '</b><span class="bsvc-p">' + precio + "</span><ul>" +
+      items.map(x => "<li>" + x + "</li>").join("") + "</ul></label>";
+    box.innerHTML = '<p class="bsvc-t" id="bSvcT">' + (L ? "Escoja su servicio" : "Choose your service") + "</p>" +
+      '<div class="bsvc-g" role="radiogroup" aria-labelledby="bSvcT">' +
+      tarjeta("std", L ? "Estándar" : "Standard", L ? "Incluido" : "Included",
+        L ? ["Directo, puerta a puerta", "Seguimiento de su vuelo", "WiFi y agua a bordo"]
+          : ["Direct, door to door", "Flight tracking", "WiFi and water on board"]) +
+      tarjeta("vip", "Tropical Experts VIP", "+" + money(CFG.vipExtra) + (CART.length > 1 ? (L ? " por viaje" : " per trip") : ""),
+        L ? ["Todo lo del Estándar, más:", "1 a 2 h de paradas turísticas", "Chofer bilingüe garantizado", "Kit de bienvenida a bordo"]
+          : ["Everything in Standard, plus:", "1 to 2 h of sightseeing stops", "Guaranteed bilingual driver", "Welcome kit on board"]) +
+      "</div>";
+    box.hidden = false;
+    box.querySelectorAll('input[name="bSvcR"]').forEach(r => r.addEventListener("change", () => {
+      if(!r.checked) return;
+      const tier = r.value === "vip" ? "vip" : "std";
+      CART.forEach(t => { t.tier = tier; });
+      PREF_TIER = tier; pintarVip();
+      document.querySelectorAll("#bTrips [data-vip]").forEach(c => { c.checked = tier === "vip"; });
+      recalcCart(); saveCart(); renderCart(); refreshTripPrices();
+      box.querySelectorAll(".bsvc-o").forEach(o => o.classList.toggle("on", o.querySelector("input").checked));
+    }));
   }
   function hoyISO(){ return HOY_ISO; }
   function refreshTripPrices(){
@@ -6033,7 +6131,7 @@ const MSG = {
       t = (L ? "Hola, acabo de reservar en su página." : "Hi, I just booked on your website.") + "\n";
       t += (L ? "Orden: " : "Order: ") + (orden || (L ? "(se asigna al confirmar)" : "(assigned on confirmation)")) + "\n\n";
     }
-    t += (L ? "Nombre: " : "Name: ") + o.nombre + "\n" + (L ? "Correo: " : "Email: ") + o.correo + "\n" +
+    t += (L ? "Nombre: " : "Name: ") + (o.nombre || "—") + "\n" + (L ? "Correo: " : "Email: ") + (o.correo || "—") + "\n" +
          "WhatsApp: " + (o.whatsapp || "—") + "\n" +
          (L ? "Pasajeros: " : "Passengers: ") + o.adultos + (L?" adultos":" adults") +
          (o.ninos ? ", " + o.ninos + (L?" niños":" children") : "") + "\n" +
@@ -6068,9 +6166,38 @@ const MSG = {
     return L ? "del " + fechaLarga(r.desde, L) + " al " + fechaLarga(r.hasta, L)
              : fechaLarga(r.desde, L) + " to " + fechaLarga(r.hasta, L);
   }
+  /* p35: el aviso de temporada alta (solo WhatsApp) y el de menos de 12 horas salen apenas el
+     cliente escoge la fecha (o la hora), como Travesía, y no hasta el final del formulario.
+     Espera a que deje de cambiar la fecha (por si está pasando días en el calendario) y no
+     repite el aviso por la misma fecha. Al enviar se vuelve a revisar igual que antes. */
+  const AVISADO = {};
+  let URG_FOCO = null, avisoTimer = null;
+  function avisoTemprano(i, el, espera){
+    clearTimeout(avisoTimer);
+    const valor = el.value;
+    avisoTimer = setTimeout(() => {
+      const t = CART[i];
+      if(!t || el.value !== valor || !bookOpen()) return;
+      if($("#urgBox") && $("#urgBox").classList.contains("on")) return;
+      if(t.date && soloWhatsApp(t.date)){
+        const k = "T|" + t.from + "|" + t.to + "|" + t.date;
+        if(AVISADO[k]) return;
+        AVISADO[k] = 1; URG_FOCO = document.querySelector('#bTrips [data-f="date"][data-i="' + i + '"]');
+        abrirUrgente("temporada", true);
+        return;
+      }
+      const min = minutosHastaViaje(t.date, t.time), lim = (CFG.minHorasAnticipacion || 12) * 60;
+      if(min !== null && min >= 0 && min < lim){
+        const k = "U|" + t.from + "|" + t.to + "|" + t.date + "|" + t.time;
+        if(AVISADO[k]) return;
+        AVISADO[k] = 1; URG_FOCO = document.querySelector('#bTrips [data-f="time"][data-i="' + i + '"]');
+        abrirUrgente("urgente", true);
+      }
+    }, espera);
+  }
   /* modo "temporada": fechas que solo se reservan por WhatsApp (no hay salida en línea)
      modo "urgente":   viaje en menos de N horas (tampoco hay salida en línea: solo WhatsApp) */
-  function abrirUrgente(modo){
+  function abrirUrgente(modo, temprano){
     const L = LANG === "es";
     const T = $("#urgT"), P = $("#urgP"), W = $("#urgWa"), G = $("#urgGo"), N = $("#urgNote"), tag = $("#urgTag");
     if(modo === "temporada"){
@@ -6097,6 +6224,12 @@ const MSG = {
       G.hidden = true;                    // 28-nov-2026: con menos de 12 horas ya no se reserva en línea, solo por WhatsApp
       N.textContent = L ? "La reserva en línea se hace con al menos " + lim + " horas de anticipación."
                         : "Online booking needs at least " + lim + " hours' notice.";
+    }
+    /* p35: si el aviso salió al escoger la fecha, también ofrece cambiarla */
+    if(temprano){
+      G.hidden = false;
+      G.textContent = modo === "temporada" ? (L ? "Cambiar la fecha" : "Change the date")
+                                           : (L ? "Cambiar fecha u hora" : "Change date or time");
     }
     $("#urgScrim").classList.add("on"); $("#urgBox").classList.add("on");
     W.focus();
@@ -6370,6 +6503,11 @@ const MSG = {
           showPrices();
         }
       }
+      /* p35: reserva directa desde las páginas de ruta y de hotel, como Travesía:
+         …&from=SJO&to=La%20Fortuna&veh=staria&book=1 — aquí solo se anota; se agrega
+         al carrito y se abre el pago después de cargar el carrito guardado (más abajo). */
+      const qv = qp.get("veh");
+      if(qp.get("book") === "1" && qv && CFG.vehiculos[qv] && lastRoute) window.TE_DIRECTO = { veh: qv, r: lastRoute };
     }catch(e){}
     /* Sin ruta en la dirección: el origen más pedido (aeropuerto SJO) ya viene puesto; se cambia con un toque. */
     if(!$("#qFrom").value && PLACES["SJO"] && origins().indexOf("SJO") !== -1){
@@ -6449,13 +6587,7 @@ const MSG = {
     renderCountries();
     if(CFG.pagos && CFG.pagos.terminos) $$('.b-terms a, [data-terms]').forEach(a => a.href = CFG.pagos.terminos);
     $("#bookForm").addEventListener("submit", e => { e.preventDefault(); submitOrder(); });
-    $("#bMail").addEventListener("click", () => {
-      if(!validateBook()) return;
-      const subj = (LANG==="es"?"Solicitud de traslado — ":"Transfer request — ") + CFG.empresa;
-      window.location.href = "mailto:" + CFG.email +
-        "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(orderText(null));
-      showOk(m("mailed"), false);
-    });
+    /* p35: se quitó «Enviar por correo»: la reserva se resuelve en línea (el correo sigue en Contacto y en el pie). */
 
     /* Los dos teléfonos se escriben una sola vez, en CFG. */
     $$('[data-tel]').forEach(el => { const n = el.dataset.tel; el.textContent = n === "2" ? CFG.telVisible2 : CFG.telVisible; });
@@ -6474,10 +6606,19 @@ const MSG = {
     let instalador = null;
     const appBtns = $$(".app-btn");
     /* aviso de viaje de última hora */
-    $("#urgX").addEventListener("click", cerrarUrgente);
+    $("#urgX").addEventListener("click", () => {
+      cerrarUrgente();
+      const f = URG_FOCO; URG_FOCO = null;
+      if(f && bookOpen()){ try{ f.focus(); }catch(e){} }
+    });
+    $("#urgGo").addEventListener("click", () => {
+      cerrarUrgente();
+      const f = URG_FOCO; URG_FOCO = null;
+      if(f){ try{ f.focus(); if(f.showPicker) f.showPicker(); }catch(e){} }
+    });
     $("#urgScrim").addEventListener("click", cerrarUrgente);
     $("#urgWa").addEventListener("click", () => { setTimeout(cerrarUrgente, 300); });
-    document.addEventListener("keydown", e => { if(e.key === "Escape" && $("#urgBox").classList.contains("on")) cerrarUrgente(); });
+    document.addEventListener("keydown", e => { if(e.key === "Escape" && $("#urgBox").classList.contains("on")){ cerrarUrgente(); e.stopImmediatePropagation(); } });
 
     const appScrim = $("#appScrim"), appHow = $("#appHow"), appSteps = $("#appHowSteps");
 
@@ -6601,6 +6742,23 @@ const MSG = {
 
     // carrito
     loadCart(); renderCart();
+    /* p35: reserva directa (ver arriba). Se suma al carrito que ya tenía el cliente, sin repetir
+       el mismo viaje sin fecha; con el carrito lleno (12) solo abre el pago. Luego limpia veh/book
+       de la dirección para que recargar no lo vuelva a sumar. */
+    if(window.TE_DIRECTO){
+      const d0 = window.TE_DIRECTO, r0 = d0.r, qv = d0.veh; window.TE_DIRECTO = null;
+      const ya = CART.some(t => t.from === r0.from && t.to === r0.to && t.veh === qv && !t.date);
+      if(!ya && CART.length < 12){
+        if(capDeVeh(qv) < QPAX.a + QPAX.k){ QPAX.a = 1; QPAX.k = 0; pintarPax(); }
+        lastRoute = r0;
+        addTripFromQuote(qv, true);
+      }
+      if(CART.length) openBook();
+      try{
+        const u = new URL(location.href); u.searchParams.delete("veh"); u.searchParams.delete("book");
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      }catch(e){}
+    }
 
     $("#cartBtn").addEventListener("click", openCart);
     $("#cartX").addEventListener("click", closeCart);
@@ -6608,6 +6766,7 @@ const MSG = {
     $("#cartPay").addEventListener("click", checkout);
     document.addEventListener("keydown", e => {
       if(e.key !== "Escape") return;
+      if($("#urgBox") && $("#urgBox").classList.contains("on")) return;   // p35: primero se cierra el aviso
       if(bookOpen()) closeBook(); else closeCart();
     });
 
