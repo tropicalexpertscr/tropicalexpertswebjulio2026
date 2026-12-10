@@ -74,6 +74,31 @@ else if(/^mailto:/i.test(h))gtag('event','email_click');}catch(x){}},true);
 
 
 <title translate="no">Costa Rica Private Shuttles &amp; Airport Transfers | Tropical Experts</title>
+<style id="p32-boton">
+/* p32: botón principal de reserva en anaranjado (como Travesía y Private Travel) y WhatsApp discreto */
+#qNext.bk-go{position:relative;overflow:hidden;background:linear-gradient(180deg,#EC7A1C 0%,#D95F0E 55%,#C24E0A 100%)!important;
+  border:1px solid #F2A04A!important;color:#fff!important;min-height:50px;display:flex;align-items:center;justify-content:center;gap:.4em;flex-wrap:wrap;
+  animation:bkRing 1.7s ease-out .8s 4}
+#qNext.bk-go .bk-s,#qNext.bk-go .bk-b{font-family:var(--f-display);text-transform:uppercase!important;letter-spacing:.07em!important;line-height:1.1;
+  font-size:1.17rem;font-weight:700;white-space:nowrap;color:#fff;text-shadow:0 1px 2px rgba(90,35,0,.45)}
+#qNext.bk-go::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.7) 50%,rgba(255,255,255,0) 100%);transform:skewX(-18deg);
+  animation:bkShine 1.4s ease-in-out 1.2s 3}
+#qNext.bk-go.bk-quiet,#qNext.bk-go.bk-quiet::before{animation:none}
+@keyframes bkRing{0%{box-shadow:0 0 0 0 rgba(236,122,28,.8),0 0 18px 4px rgba(255,170,70,.6),0 8px 26px rgba(217,95,14,.45)}
+  70%{box-shadow:0 0 0 12px rgba(236,122,28,0),0 0 26px 8px rgba(255,170,70,.28),0 8px 26px rgba(217,95,14,.45)}
+  100%{box-shadow:0 0 0 0 rgba(236,122,28,0),0 0 0 0 rgba(255,170,70,0),0 8px 26px rgba(217,95,14,.45)}}
+@keyframes bkShine{0%{left:-40%}60%,100%{left:120%}}
+@media (max-width:400px){#qNext.bk-go{padding-inline:8px;flex-wrap:nowrap}
+  #qNext.bk-go .bk-s,#qNext.bk-go .bk-b{font-size:1rem;letter-spacing:.03em!important}}
+@media (max-width:560px) and (max-height:760px){.hx-finder #qNext.bk-go{min-height:46px;margin-top:4px;padding-block:10px}}
+/* WhatsApp discreto: verde más sobrio, sin neón ni temblor; solo el flotante late suave 3 veces y queda quieto */
+html body .hdr-wa,html body .wa,html body .btn--wa{border:1px solid rgba(255,255,255,.30)!important;animation:none!important}
+html body .hdr-wa,html body .btn--wa{background:linear-gradient(180deg,#1A9A4C 0%,#117338 100%)!important;box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body .wa{background:linear-gradient(180deg,#22B35B 0%,#168A45 100%)!important;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:waSoft 3s ease-out 2s 3!important}
+@keyframes waSoft{0%{box-shadow:0 0 0 0 rgba(37,211,102,.4),0 4px 14px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 12px rgba(37,211,102,0),0 4px 14px rgba(0,0,0,.35)}}
+@media (prefers-reduced-motion:reduce){#qNext.bk-go,#qNext.bk-go::before,html body .wa{animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -1771,7 +1796,7 @@ a.soc:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateY
             </div>
           </div>
           <p class="err" id="errRoute" style="margin-top:8px" data-i18n="q.errRoute" data-es="Escoja origen y destino para continuar.">Choose an origin and a destination to continue.</p>
-          <button type="button" class="btn btn--solid btn--wide" id="qNext" data-i18n="q.next" data-es="Ver precios">See prices</button>
+          <button type="button" class="btn btn--solid btn--wide bk-go" id="qNext"><span class="bk-s" data-i18n="q.next" data-es="Ver precios y">See prices &amp;</span> <span class="bk-b" data-i18n="q.nextB" data-es="reservar">Book</span></button>
           <p class="q-trust"><span class="q-trust-a"><span class="q-trust-s" aria-hidden="true">★★★★★</span> <span class="q-pl"><svg class="g-ic" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.7-3.9-12.4-9.1H4.3v5.7C7.9 41 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.1c-.4-1.3-.7-2.7-.7-4.1s.2-2.8.7-4.1v-5.7H4.3C2.8 17.1 2 20.4 2 24s.8 6.9 2.3 9.8l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C35 4.3 30 2 24 2 15.4 2 7.9 7 4.3 14.2l7.3 5.7c1.7-5.2 6.6-9.1 12.4-9.1z"/></svg><b>5.0</b> Google</span> <span class="q-pl"><svg class="ta-ic" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#34E0A1"/><circle cx="15" cy="26" r="8.5" fill="#fff" stroke="#000" stroke-width="2.2"/><circle cx="33" cy="26" r="8.5" fill="#fff" stroke="#000" stroke-width="2.2"/><circle cx="15" cy="26" r="3.8" fill="#000"/><circle cx="33" cy="26" r="3.8" fill="#000"/><path d="M5 17.5c3-4.6 8-7 14-7h10c6 0 11 2.4 14 7-4-1.6-8-1.6-12 1.2L24 22l-5-3.3c-4-2.8-8-2.8-14-1.2z" fill="#000"/></svg><b>5.0</b> Tripadvisor</span></span> <span class="q-trust-b" data-i18n="q.trust3" data-es="Licencia ICT #3946-2025">ICT license #3946-2025</span></p>
           <p class="q-guar" data-i18n="q.trust2" data-es="Precio al instante · Cancelación gratis hasta 48 h · Impuestos incluidos">Instant price · Free cancellation up to 48 h · Taxes included</p>
         </div>
@@ -4684,7 +4709,7 @@ const I18N = {
   "hero.m1":"Full coverage insurance included","hero.m2":"24/7 flight monitoring","hero.m3":"Free cancellation 48 h ahead",
   "q.title":"Where are you heading?","q.sub":"Pick your route, see the price instantly and add it to your trips",
   "q.flag":"Get your price here",
-  "q.from":"From","q.to":"To","q.next":"See prices","q.paxA":"Adults","q.paxK":"Children","q.trust1":"5.0 on Google · 5.0 on Tripadvisor","q.trust3":"ICT license #3946-2025","q.trust2":"Instant price · Free cancellation up to 48 h · Taxes included",
+  "q.from":"From","q.to":"To","q.next":"See prices &","q.nextB":"Book","q.paxA":"Adults","q.paxK":"Children","q.trust1":"5.0 on Google · 5.0 on Tripadvisor","q.trust3":"ICT license #3946-2025","q.trust2":"Instant price · Free cancellation up to 48 h · Taxes included",
   "q.phFrom":"Airport, town or hotel","q.phTo":"Hotel or destination…",
   "nav.hotels":"Hotels",
   "ho.eyebrow":"Pick-up and drop-off","ho.h2":"We leave you at your hotel door",
@@ -6587,6 +6612,11 @@ new IntersectionObserver(function(e){b.classList.toggle("on",!e[0].isIntersectin
 <script>
 (function(){if(!window.matchMedia)return;["qFromInput","qToInput"].forEach(function(id){var e=document.getElementById(id);if(!e)return;
 e.addEventListener("focus",function(){if(window.matchMedia("(max-width:560px)").matches){try{e.scrollIntoView({block:"start",behavior:"smooth"})}catch(_){}}})});})();
+</script>
+<script>
+/* p32: el botón deja de animarse en cuanto el cliente empieza a usar el buscador */
+(function(){var q=document.getElementById("cotizador"),b=document.getElementById("qNext");if(!q||!b)return;
+q.addEventListener("focusin",function(){b.classList.add("bk-quiet")},{once:true});})();
 </script>
 </body>
 </html>
