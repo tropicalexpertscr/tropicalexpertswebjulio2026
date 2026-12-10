@@ -5055,6 +5055,7 @@ const MSG = {
     closeBox(which);
     if(which === "to"){ try{ $("#qToInput").blur(); }catch(e){} }   // en celular cierra el teclado: se ve el botón «Ver precios»
     if(which === "from"){
+      window.TE_FROM_OK = true;   /* p34: el cliente ya escogió su origen */
       $("#qTo").value = ""; $("#qToInput").value = "";
     }
     $("#errRoute").classList.remove("show");
@@ -5122,11 +5123,12 @@ const MSG = {
     if(!m.length || m.some(o => o.v !== m[0].v)) return;
     const o = m.find(x => x.t === "hotel") || m[0];
     hid.value = o.v; inp.value = o.label;
+    if(which === "from") window.TE_FROM_OK = true;   /* p34: origen escrito a mano y reconocido */
   }
   /* p33: lleva al cliente a la casilla que falta (Desde u Hacia), la abre y la resalta */
   function irACasilla(){
     const de = $("#qFromInput"), ha = $("#qToInput");
-    const el = (!$("#qFrom").value && de) ? de : ha;
+    const el = ((!$("#qFrom").value || !window.TE_FROM_OK) && de) ? de : ha;   /* p34: primero "Desde" hasta que el cliente lo escoja */
     if(!el) return;
     try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); }
     /* en celular ya lo sube arriba el script de enfoque (deja espacio a la lista sobre el teclado) */
