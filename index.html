@@ -98,6 +98,10 @@ html body .hdr-wa,html body .btn--wa{background:linear-gradient(180deg,#1A9A4C 0
 html body .wa{background:linear-gradient(180deg,#22B35B 0%,#168A45 100%)!important;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:waSoft 3s ease-out 2s 3!important}
 @keyframes waSoft{0%{box-shadow:0 0 0 0 rgba(37,211,102,.4),0 4px 14px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 12px rgba(37,211,102,0),0 4px 14px rgba(0,0,0,.35)}}
 @media (prefers-reduced-motion:reduce){#qNext.bk-go,#qNext.bk-go::before,html body .wa{animation:none!important}}
+/* p33: casilla que falta, resaltada en anaranjado */
+.q-need{animation:qNeed .9s ease-out 2;border-color:#EC7A1C!important}
+@keyframes qNeed{0%{box-shadow:0 0 0 0 rgba(236,122,28,.75)}100%{box-shadow:0 0 0 10px rgba(236,122,28,0)}}
+@media (prefers-reduced-motion:reduce){.q-need{animation:none}}
 </style>
 </head>
 <body>
@@ -5119,10 +5123,23 @@ const MSG = {
     const o = m.find(x => x.t === "hotel") || m[0];
     hid.value = o.v; inp.value = o.label;
   }
+  /* p33: lleva al cliente a la casilla que falta (Desde u Hacia), la abre y la resalta */
+  function irACasilla(){
+    const de = $("#qFromInput"), ha = $("#qToInput");
+    const el = (!$("#qFrom").value && de) ? de : ha;
+    if(!el) return;
+    try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); }
+    /* en celular ya lo sube arriba el script de enfoque (deja espacio a la lista sobre el teclado) */
+    if(!window.matchMedia || !window.matchMedia("(max-width:560px)").matches){ try{ el.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){} }
+    el.classList.remove("q-need"); void el.offsetWidth; el.classList.add("q-need");
+    setTimeout(() => el.classList.remove("q-need"), 1900);
+    /* si venía de escribir algo que no existe, el blur cierra la lista: se vuelve a abrir */
+    setTimeout(() => { if(document.activeElement === el) openBox(el === de ? "from" : "to", ""); }, 160);
+  }
   function showPrices(){
     resolverEscrito("from"); resolverEscrito("to");
     const r = findRoute($("#qFrom").value, $("#qTo").value);
-    if(!r){ $("#errRoute").classList.add("show"); return; }
+    if(!r){ $("#errRoute").classList.add("show"); irACasilla(); return; }
     $("#errRoute").classList.remove("show");
     lastRoute = r;
     qShowAll = false;
