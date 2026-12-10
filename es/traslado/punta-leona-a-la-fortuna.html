@@ -326,18 +326,52 @@ p{margin:0}
 @media print{.mbar,.qbar{display:none!important}body{padding-bottom:0!important}}
 </style>
 <style id="te-paleta">
-/* paleta de la portada en todo el sitio: dorado intenso, blancos intensos, WhatsApp fosforescente */
+/* paleta de la portada en todo el sitio: dorado intenso y blancos intensos */
 .btn--solid{background:linear-gradient(180deg,#FFEDA3 0%,#F0C93F 48%,#D2A722 100%)!important;color:#1A1405!important;border-color:#F0C93F!important;font-weight:800}
 .btn--solid:hover{background:linear-gradient(180deg,#FFF3BE 0%,#F7D45A 48%,#DDB22B 100%)!important;border-color:#FFE08A!important}
-.btn--wa,.waf{background:linear-gradient(180deg,#19C95E 0%,#098436 38%,#098436 72%,#077030 100%)!important;border:1px solid #7DFFAE!important;color:#fff!important;box-shadow:0 0 0 1px rgba(57,255,122,.75),0 0 22px rgba(57,255,122,.9),0 0 50px rgba(57,255,122,.45),inset 0 1px 0 rgba(255,255,255,.45)}
-.waf{background:radial-gradient(circle at 35% 30%,#7DFFAE 0%,#2BE56F 45%,#0FB54D 100%)!important}
-.btn--wa{font-weight:800;text-shadow:0 1px 2px rgba(0,50,20,.9),0 0 2px rgba(0,50,20,.8)}
-.btn--wa:hover,.waf:hover{filter:brightness(1.15) saturate(1.2);color:#fff!important}
+/* p36: WhatsApp discreto como en la portada (verde sobrio, sin neón); el flotante late suave 3 veces y queda quieto */
+.btn--wa{background:linear-gradient(180deg,#1A9A4C 0%,#117338 100%)!important;border:1px solid rgba(255,255,255,.30)!important;color:#fff!important;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22)!important}
+.waf{background:linear-gradient(180deg,#22B35B 0%,#168A45 100%)!important;border:1px solid rgba(255,255,255,.30)!important;color:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:waSoft 3s ease-out 2s 3}
+.btn--wa:hover,.waf:hover{filter:brightness(1.08);color:#fff!important}
 .btn--wa svg,.waf svg{color:#fff;fill:#fff}
-@keyframes teWaRing{0%{box-shadow:0 0 0 0 rgba(57,255,122,.95),0 0 18px rgba(57,255,122,.75)}70%{box-shadow:0 0 0 18px rgba(57,255,122,0),0 0 30px rgba(57,255,122,.9)}100%{box-shadow:0 0 0 0 rgba(57,255,122,0),0 0 18px rgba(57,255,122,.75)}}
-@keyframes teWaGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22) saturate(1.25)}}
-.waf{animation:teWaRing 1.8s ease-out infinite,teWaGlow 1.8s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.waf,.btn--wa{animation:none}}
+/* p36b: WhatsApp aún más discreto: sin relleno, solo borde y letras verdes; reservar más ancho que WhatsApp; en la barra de abajo del celular solo el ícono */
+.btn--wa{background:transparent!important;border:1px solid rgba(76,199,126,.55)!important;color:#7FD9A2!important;box-shadow:none!important;text-shadow:none!important;font-weight:600}
+.btn--wa:hover{background:rgba(76,199,126,.10)!important;color:#A6E8BF!important;filter:none}
+.btn--wa svg{fill:#7FD9A2!important;color:#7FD9A2!important}
+.sum-cta{grid-template-columns:1.7fr 1fr}
+.qbar{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+@media (max-width:440px){.sum-cta{grid-template-columns:1fr}}
+.mbar:not(.mbar--1){grid-template-columns:1fr 56px}
+.mbar .btn--wa{font-size:0!important;letter-spacing:0!important;padding:0!important;gap:0!important}
+.mbar .btn--wa svg{width:24px;height:24px}
+.mbar .btn{min-height:44px}
+.qbar .btn{min-height:42px}
+@keyframes waSoft{0%{box-shadow:0 0 0 0 rgba(37,211,102,.4),0 4px 14px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 12px rgba(37,211,102,0),0 4px 14px rgba(0,0,0,.35)}}
+/* p36: reservar en anaranjado, como la portada y el pago; el del resumen late y brilla al cargar y luego queda quieto */
+.sum-cta .btn--solid,.cta-b .btn--solid,.qbar .btn--solid,.mbar .btn--solid,.legs-cta .btn--solid,.ptable .pbk-a{background:linear-gradient(180deg,#D2600E 0%,#B84A0A 55%,#A84300 100%)!important;border:1px solid #F2A04A!important;color:#fff!important;text-shadow:0 1px 2px rgba(90,35,0,.45)}
+.sum-cta .btn--solid:hover,.cta-b .btn--solid:hover,.qbar .btn--solid:hover,.mbar .btn--solid:hover,.legs-cta .btn--solid:hover,.ptable .pbk-a:hover{filter:brightness(1.07)}
+.sum-cta .btn--solid,.qbar .btn--solid{position:relative;overflow:hidden}
+.sum-cta .btn--solid::before,.qbar .btn--solid::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.7) 50%,rgba(255,255,255,0) 100%);transform:skewX(-18deg) translateX(0);opacity:0}
+@media (min-width:901px){.sum-cta .btn--solid{animation:bkRing 1.7s ease-out 1s 4}.sum-cta .btn--solid::before{animation:bkShine 1.4s ease-in-out 1.4s 3}}
+@media (max-width:900px){.qbar .btn--solid{animation:bkRing 1.7s ease-out 1s 4}.qbar .btn--solid::before{animation:bkShine 1.4s ease-in-out 1.4s 3}}
+@keyframes bkRing{0%{box-shadow:0 0 0 0 rgba(236,122,28,.8),0 0 18px 4px rgba(255,170,70,.6)}70%{box-shadow:0 0 0 12px rgba(236,122,28,0),0 0 26px 8px rgba(255,170,70,.28)}100%{box-shadow:0 0 0 0 rgba(236,122,28,0),0 0 0 0 rgba(255,170,70,0)}}
+@keyframes bkShine{0%{opacity:1;transform:skewX(-18deg) translateX(0)}60%{opacity:1;transform:skewX(-18deg) translateX(460%)}61%,100%{opacity:0;transform:skewX(-18deg) translateX(460%)}}
+/* p36: botón de reservar por vehículo en la tabla de precios (abre el pago con ese vehículo) */
+.ptable .pbk{text-align:right;white-space:nowrap}
+.ptable .pbk-a{padding:11px 18px;font-size:.8rem;white-space:nowrap}
+@media (min-width:701px) and (max-width:1000px){.ptable th,.ptable td{padding:12px 10px}.pveh img{width:96px}.ptable .pbk-a{padding:10px 12px;letter-spacing:.08em}}
+@media (max-width:700px){.ptable td.pbk{display:block;text-align:center}.ptable td.pbk::before{content:none}.ptable .pbk-a{width:100%;padding:13px 16px;font-size:.86rem}}
+/* p36b: tablas de hotel: «Al hotel» (anaranjado) y «Desde el hotel» (discreto) por cada ruta */
+.ptable .hbk{white-space:nowrap}
+.ptable .hbk-a{padding:9px 12px;font-size:.74rem;white-space:nowrap}
+.ptable .hbk-b{display:inline-block;margin-left:10px;font-size:.8rem;color:var(--bone);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ptable .hbk-b:hover{color:var(--brass-hi)}
+.legs-cta .btn--solid,.ptable .hbk-a,.htable td .btn--ghost.btn--sm{background:linear-gradient(180deg,#D2600E 0%,#B84A0A 55%,#A84300 100%)!important;border:1px solid #F2A04A!important;color:#fff!important;text-shadow:0 1px 2px rgba(90,35,0,.45)}
+@media (min-width:701px) and (max-width:1000px){.ptable .hbk{white-space:normal}.ptable .hbk-b{display:block;margin:8px 0 0}}
+@media (max-width:700px){.htable td:nth-of-type(4){grid-column:1/-1;border-left:0;flex-direction:row;justify-content:space-between;align-items:center}
+ .htable td.hbk{grid-column:1/-1;border-left:0;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:16px!important}
+ .htable td.hbk::before{content:none}.ptable .hbk-a{padding:12px 16px;font-size:.82rem}.ptable .hbk-b{padding:12px 4px}}
+@media (prefers-reduced-motion:reduce){.waf,.btn--wa,.sum-cta .btn--solid,.sum-cta .btn--solid::before,.qbar .btn--solid,.qbar .btn--solid::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -432,19 +466,19 @@ p{margin:0}
     <p class="lede" style="margin-bottom:20px">Por vehículo, en dólares, con impuestos.</p>
 <table class="ptable">
   <caption>Punta Leona → La Fortuna · USD · El VIP suma $80 por vehículo</caption>
-  <thead><tr><th scope="col">Vehículo</th><th scope="col">Pasajeros</th><th scope="col">Maletas grandes</th><th scope="col">Estándar</th><th scope="col">VIP</th></tr></thead>
+  <thead><tr><th scope="col">Vehículo</th><th scope="col">Pasajeros</th><th scope="col">Maletas grandes</th><th scope="col">Estándar</th><th scope="col">VIP</th><th scope="col" class="pbk">Reservar</th></tr></thead>
   <tbody><tr>
   <th scope="row"><div class="pveh"><img src="/img/veh-staria.webp" alt="Hyundai Staria, minivan de hasta 5 pasajeros" width="1000" height="625" loading="lazy" decoding="async"><div><b>Hyundai Staria</b><span>1–5 pasajeros</span></div></div></th>
   <td data-l="Pasajeros">1–5</td><td data-l="Maletas grandes">5</td>
-  <td data-l="Estándar"><span class="pr">$260</span></td><td data-l="VIP"><span class="pr2">$340</span></td>
+  <td data-l="Estándar"><span class="pr">$260</span></td><td data-l="VIP"><span class="pr2">$340</span></td><td class="pbk" data-l=""><a class="btn btn--solid pbk-a" href="/?lang=es&amp;from=Punta%20Leona&amp;to=La%20Fortuna&amp;veh=staria&amp;book=1" rel="nofollow" aria-label="Reservar Hyundai Staria">Reservar</a></td>
 </tr><tr>
   <th scope="row"><div class="pveh"><img src="/img/veh-hiace.webp" alt="Toyota Hiace de techo alto, de 6 a 9 pasajeros" width="1000" height="625" loading="lazy" decoding="async"><div><b>Toyota Hiace</b><span>6–9 pasajeros</span></div></div></th>
   <td data-l="Pasajeros">6–9</td><td data-l="Maletas grandes">9</td>
-  <td data-l="Estándar"><span class="pr">$305</span></td><td data-l="VIP"><span class="pr2">$385</span></td>
+  <td data-l="Estándar"><span class="pr">$305</span></td><td data-l="VIP"><span class="pr2">$385</span></td><td class="pbk" data-l=""><a class="btn btn--solid pbk-a" href="/?lang=es&amp;from=Punta%20Leona&amp;to=La%20Fortuna&amp;veh=hiace&amp;book=1" rel="nofollow" aria-label="Reservar Toyota Hiace">Reservar</a></td>
 </tr><tr>
   <th scope="row"><div class="pveh"><img src="/img/veh-maxus.webp" alt="Maxus V90, buseta ejecutiva de 10 a 12 pasajeros" width="1000" height="625" loading="lazy" decoding="async"><div><b>Maxus V90</b><span>10–12 pasajeros</span></div></div></th>
   <td data-l="Pasajeros">10–12</td><td data-l="Maletas grandes">12</td>
-  <td data-l="Estándar"><span class="pr">$390</span></td><td data-l="VIP"><span class="pr2">$470</span></td>
+  <td data-l="Estándar"><span class="pr">$390</span></td><td data-l="VIP"><span class="pr2">$470</span></td><td class="pbk" data-l=""><a class="btn btn--solid pbk-a" href="/?lang=es&amp;from=Punta%20Leona&amp;to=La%20Fortuna&amp;veh=maxus&amp;book=1" rel="nofollow" aria-label="Reservar Maxus V90">Reservar</a></td>
 </tr></tbody>
 </table>
 <p class="note"><strong>Hora adicional de paradas:</strong> $35, hasta 4. Los hoteles con recargo están en la lista de abajo.</p>
