@@ -5771,7 +5771,17 @@ const MSG = {
   function refreshPrices(){
     renderRoutes(); renderDest(); fillOD(); renderCart();
     if(lastRoute) renderPrices();
-    renderBTrips();
+    if(bookOpen() && CUR === "USD") refreshTripPrices();
+    else {
+      /* en otras monedas se redibuja para poner los precios nuevos, pero sin quitarle el cursor al cliente */
+      const ae = document.activeElement, f = ae && ae.dataset ? ae.dataset.f : null, fi = ae && ae.dataset ? ae.dataset.i : null;
+      let pos = null; try{ pos = f ? [ae.selectionStart, ae.selectionEnd] : null; }catch(e){}
+      renderBTrips();
+      if(f && fi != null){
+        const nuevo = document.querySelector('#bTrips [data-f="' + f + '"][data-i="' + fi + '"]');
+        if(nuevo){ try{ nuevo.focus({preventScroll:true}); if(pos && pos[0] != null) nuevo.setSelectionRange(pos[0], pos[1]); }catch(e){} }
+      }
+    }
     $$(".veh-foot b").forEach((el,i) => { el.textContent = money([60,120,150][i]); });
   }
   async function fetchRates(){
@@ -5909,8 +5919,8 @@ const MSG = {
   function openBook(){
     const m = $("#bkModal"); if(!m) return;
     closeCart();
-    VIP_PULSO = true; HORAS_PULSO = true;
-    renderBTrips(); HORAS_PULSO = false; syncSeats();
+    VIP_PULSO = true; HORAS_PULSO = true;   /* el brillo queda pendiente hasta que el cliente vea las horas */
+    renderBTrips(); syncSeats();
     bkAbierta = Date.now();
     $("#bkScrim").classList.add("open");
     m.classList.add("open");
@@ -6073,7 +6083,12 @@ const MSG = {
       b.addEventListener("click", () => removeTrip(+b.dataset.del)));
     if(HORAS_PULSO && "IntersectionObserver" in window){
       const io = new IntersectionObserver(es => es.forEach(e => {
-        if(e.isIntersecting){ io.unobserve(e.target); if(!e.target.querySelector(".bh-c.on:not(.bh-0)")) e.target.classList.add("brilla"); }
+        if(!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if(!HORAS_PULSO || !e.target.isConnected) return;
+        if(e.target.querySelector(".bh-c.on:not(.bh-0)")) return;   /* ya escogió horas en este viaje */
+        HORAS_PULSO = false;   /* una sola vez por apertura */
+        e.target.classList.add("brilla");
       }), {threshold:.6});
       box.querySelectorAll(".bhoras").forEach(w => io.observe(w));
     }
@@ -6084,7 +6099,7 @@ const MSG = {
         b.parentElement.querySelectorAll(".bh-c").forEach(x => {
           const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on);
         });
-        b.closest(".bhoras").classList.remove("brilla");
+        b.closest(".bhoras").classList.remove("brilla"); HORAS_PULSO = false;
         recalcCart(); refreshTripPrices(); saveCart(); renderCart();
       }));
     box.querySelectorAll("[data-vip]").forEach(c =>
