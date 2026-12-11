@@ -228,6 +228,17 @@ html body a.btn--wa svg,html body a.hdr-wa svg,html body a.hdr-wa span{color:#7F
 .tier .tier-cta[data-tier="std"].btn--solid:hover{filter:brightness(1.07)}
 @media (prefers-reduced-motion:reduce){#cartPay.bk-go,#cartPay.bk-go::before,#bSend.bk-go,#bSend.bk-go::before{animation:none!important}}
 </style>
+<style id="p46-horas">
+.bhoras{margin-top:2px}
+.bh-link{background:none;border:0;padding:6px 0;min-height:44px;color:var(--brass-hi);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.bh-link span{color:var(--muted);font-weight:400;text-decoration:none}
+.bh-link:focus-visible,.bh-c:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.bh-chips{display:none;flex-wrap:wrap;gap:8px;margin-top:4px}
+.bhoras.abierto .bh-chips{display:flex}
+.bh-c{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--brass-line);background:transparent;color:var(--bone);font:inherit;font-size:.88rem;cursor:pointer}
+.bh-c:hover{border-color:var(--brass)}
+.bh-c.on{background:var(--brass);border-color:var(--brass);color:#0B0A09;font-weight:700}
+</style>
 </head>
 <body>
 
@@ -5997,9 +6008,15 @@ const MSG = {
     box.classList.toggle("uno", CART.length === 1);
     if(!CART.length){ box.innerHTML = ""; updateBTotal(); return; }
     const esc = escHtml;
-    const horasOpts = h => [0,1,2,3,4].map(n =>
-      '<option value="'+n+'"'+(n===h?" selected":"")+'>' +
-      (n === 0 ? (L?"Ninguna":"None") : "+"+n+" h · +"+money(n*CFG.horaExtra)) + "</option>").join("");
+    /* Horas extra: enlace discreto que abre botones +1 h / +2 h / +3 h (precio desde CFG.horaExtra). */
+    const horasLink = h => h > 0
+      ? (L?"Horas extra: ":"Extra hours: ")+"+"+h+" h · "+money(h*CFG.horaExtra)+" <span>("+(L?"cambiar":"change")+")</span>"
+      : (L?"+ Agregar horas extra de paradas":"+ Add extra hours for stops")+" <span>("+money(CFG.horaExtra)+(L?" por hora)":" per hour)")+"</span>";
+    const horasChips = (i, h) => {
+      const ns = [1,2,3]; if(h === 4) ns.push(4);
+      return '<button type="button" class="bh-c'+(h===0?" on":"")+'" data-h="0" data-i="'+i+'" aria-pressed="'+(h===0)+'">'+(L?"Sin horas extra":"No extra hours")+"</button>" +
+        ns.map(n => '<button type="button" class="bh-c'+(n===h?" on":"")+'" data-h="'+n+'" data-i="'+i+'" aria-pressed="'+(n===h)+'">+'+n+" h · "+money(n*CFG.horaExtra)+"</button>").join("");
+    };
     box.innerHTML = CART.map((t,i) => {
       const v = CFG.vehiculos[t.veh], r = tripRoute(t);
       const aeropuerto = esAeropuerto(t.from) || esAeropuerto(t.to);
@@ -6031,13 +6048,15 @@ const MSG = {
             (esAeropuerto(t.to) ? "" : '<p class="hint">'+(L?"¿Aún no tiene hotel? Puede enviarlo luego por WhatsApp."
                                  :"Hotel not booked yet? You can send it later on WhatsApp.")+"</p>")+"</div>" +
           (aeropuerto
-            ? '<div class="field"><label>'+(L?"Número de vuelo (opcional)":"Flight number (optional)")+'</label>' +
+            ? '<div class="field full"><label>'+(L?"Número de vuelo (opcional)":"Flight number (optional)")+'</label>' +
               '<input type="text" data-f="flight" data-i="'+i+'" value="'+esc(t.flight)+'" placeholder="AA 1234">' +
               '<p class="hint">'+(L?"Si aún no lo tiene, envíelo por WhatsApp antes de viajar: con él seguimos su vuelo."
                                    :"No flight number yet? Send it on WhatsApp before you travel — we use it to track your flight.")+"</p></div>"
             : "") +
-          '<div class="field"><label>'+(L?"Horas adicionales":"Extra hours")+'</label>' +
-            '<select data-f="horas" data-i="'+i+'">'+horasOpts(t.horas||0)+"</select></div>" +
+          '<div class="field full bhoras'+((t.horas||0)>0?" abierto":"")+'" data-bh="'+i+'">' +
+            '<button type="button" class="bh-link" data-hl="'+i+'" aria-controls="bhc'+i+'" aria-expanded="'+((t.horas||0)>0)+'">' +
+              horasLink(t.horas||0)+"</button>" +
+            '<div class="bh-chips" id="bhc'+i+'" role="group" aria-label="'+(L?"Horas extra, viaje ":"Extra hours, trip ")+(i+1)+'">'+horasChips(i, t.horas||0)+"</div></div>" +
         "</div>" +
         '<div class="btrip-av" data-av="'+i+'"></div>' +
         '<p class="err" data-err="'+i+'"></p>' +
@@ -6046,6 +6065,22 @@ const MSG = {
 
     box.querySelectorAll("[data-del]").forEach(b =>
       b.addEventListener("click", () => removeTrip(+b.dataset.del)));
+    box.querySelectorAll("[data-hl]").forEach(b =>
+      b.addEventListener("click", () => {
+        const w = b.closest(".bhoras"), abre = !w.classList.contains("abierto");
+        w.classList.toggle("abierto", abre); b.setAttribute("aria-expanded", abre);
+        if(abre){ const sel = w.querySelector(".bh-c.on") || w.querySelector(".bh-c"); if(sel) sel.focus(); }
+      }));
+    box.querySelectorAll(".bh-c").forEach(b =>
+      b.addEventListener("click", () => {
+        const i = +b.dataset.i; if(!CART[i]) return;
+        CART[i].horas = +b.dataset.h || 0;
+        b.parentElement.querySelectorAll(".bh-c").forEach(x => {
+          const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on);
+        });
+        const lk = b.closest(".bhoras").querySelector(".bh-link"); if(lk) lk.innerHTML = horasLink(CART[i].horas);
+        recalcCart(); refreshTripPrices(); saveCart(); renderCart();
+      }));
     box.querySelectorAll("[data-vip]").forEach(c =>
       c.addEventListener("change", () => {
         CART[+c.dataset.vip].tier = c.checked ? "vip" : "std";
@@ -6551,11 +6586,22 @@ const MSG = {
     ["NZ","Nueva Zelanda","New Zealand"],["BR","Brasil","Brazil"],["AR","Argentina","Argentina"],["CL","Chile","Chile"],
     ["CO","Colombia","Colombia"],["PA","Panamá","Panama"],["GT","Guatemala","Guatemala"],["IL","Israel","Israel"],
     ["JP","Japón","Japan"],["KR","Corea del Sur","South Korea"],["",'Otro','Other']];
+  /* País por la región del idioma del navegador (en-US, en-CA, es-MX, de-DE…), solo si está en la lista. */
+  function paisNavegador(){
+    try{
+      const ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      for(const l of ls){
+        const m = /^[a-z]{2,3}-([A-Z]{2})\b/i.exec(l || "");
+        if(m){ const c = m[1].toUpperCase(); if(PAISES.some(p => p[0] === c)) return c; }
+      }
+    }catch(e){}
+    return "";
+  }
   function renderCountries(){
     const sel = $("#bCountry"); if(!sel) return;
     const L = LANG === "es", actual = sel.value;
     sel.innerHTML = PAISES.map(p => '<option value="'+p[0]+'">'+(L ? p[1] : p[2])+"</option>").join("");
-    sel.value = actual || (L ? "CR" : "US");
+    sel.value = actual || paisNavegador() || (L ? "CR" : "US");
     if(sel.selectedIndex < 0) sel.value = "";
   }
   function showOrder(orden){
