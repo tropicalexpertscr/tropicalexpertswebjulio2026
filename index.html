@@ -228,6 +228,24 @@ html body a.btn--wa svg,html body a.hdr-wa svg,html body a.hdr-wa span{color:#7F
 .tier .tier-cta[data-tier="std"].btn--solid:hover{filter:brightness(1.07)}
 @media (prefers-reduced-motion:reduce){#cartPay.bk-go,#cartPay.bk-go::before,#bSend.bk-go,#bSend.bk-go::before{animation:none!important}}
 </style>
+<style id="p46-horas">
+.bhoras{margin-top:6px;padding:12px 12px 13px;border:1px solid var(--brass-line);border-radius:12px;background:rgba(232,196,74,.035)}
+.bh-t{margin:0 0 10px;font-size:.92rem;font-weight:600;color:var(--bone);line-height:1.4}
+.bh-t small{font-size:.8rem;font-weight:400;color:var(--muted)}
+.bh-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+.bh-c{position:relative;min-height:56px;padding:7px 6px;border-radius:10px;border:1px solid var(--brass-line);background:rgba(255,255,255,.03);color:var(--bone);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;text-align:center;transition:border-color .2s,background .2s,box-shadow .2s}
+.bh-c b{font-size:.95rem;font-weight:700}
+.bh-c small{font-size:.76rem;color:var(--muted)}
+.bh-c:hover{border-color:var(--brass);background:rgba(232,196,74,.08)}
+.bh-c:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.bh-c.on{background:linear-gradient(180deg,#F5D98B,#E8C44A);border-color:#F5D98B;color:#0B0A09;box-shadow:0 4px 14px rgba(232,196,74,.28)}
+.bh-c.on small{color:#4A3A0C;font-weight:600}
+.bh-c.on b::before{content:"\2713\00a0"}
+@keyframes bhBrillo{0%,100%{box-shadow:0 0 0 0 rgba(245,217,139,0);border-color:var(--brass-line)}50%{box-shadow:0 0 0 3px rgba(245,217,139,.28),0 0 14px rgba(245,217,139,.30);border-color:#F5D98B}}
+.bhoras.brilla .bh-c:not(.on){animation:bhBrillo 1.4s ease-in-out .3s 2}
+@media (max-width:480px){.bh-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.bhoras.brilla .bh-c:not(.on){animation:none}}
+</style>
 </head>
 <body>
 
@@ -5891,8 +5909,8 @@ const MSG = {
   function openBook(){
     const m = $("#bkModal"); if(!m) return;
     closeCart();
-    VIP_PULSO = true;
-    renderBTrips(); syncSeats();
+    VIP_PULSO = true; HORAS_PULSO = true;
+    renderBTrips(); HORAS_PULSO = false; syncSeats();
     bkAbierta = Date.now();
     $("#bkScrim").classList.add("open");
     m.classList.add("open");
@@ -5997,9 +6015,14 @@ const MSG = {
     box.classList.toggle("uno", CART.length === 1);
     if(!CART.length){ box.innerHTML = ""; updateBTotal(); return; }
     const esc = escHtml;
-    const horasOpts = h => [0,1,2,3,4].map(n =>
-      '<option value="'+n+'"'+(n===h?" selected":"")+'>' +
-      (n === 0 ? (L?"Ninguna":"None") : "+"+n+" h · +"+money(n*CFG.horaExtra)) + "</option>").join("");
+    /* Horas extra: «Sin horas extra» marcado de inicio y botones +1 h / +2 h / +3 h (precio desde CFG.horaExtra). */
+    const horasChips = (i, h) => {
+      const ns = [1,2,3]; if(h === 4) ns.push(4);
+      return '<button type="button" class="bh-c bh-0'+(h===0?" on":"")+'" data-h="0" data-i="'+i+'" aria-pressed="'+(h===0)+'">' +
+          "<b>"+(L?"Sin horas extra":"No extra hours")+"</b><small>"+money(0)+"</small></button>" +
+        ns.map(n => '<button type="button" class="bh-c'+(n===h?" on":"")+'" data-h="'+n+'" data-i="'+i+'" aria-pressed="'+(n===h)+'">' +
+          "<b>+"+n+" h</b><small>+"+money(n*CFG.horaExtra)+"</small></button>").join("");
+    };
     box.innerHTML = CART.map((t,i) => {
       const v = CFG.vehiculos[t.veh], r = tripRoute(t);
       const aeropuerto = esAeropuerto(t.from) || esAeropuerto(t.to);
@@ -6031,13 +6054,15 @@ const MSG = {
             (esAeropuerto(t.to) ? "" : '<p class="hint">'+(L?"¿Aún no tiene hotel? Puede enviarlo luego por WhatsApp."
                                  :"Hotel not booked yet? You can send it later on WhatsApp.")+"</p>")+"</div>" +
           (aeropuerto
-            ? '<div class="field"><label>'+(L?"Número de vuelo (opcional)":"Flight number (optional)")+'</label>' +
+            ? '<div class="field full"><label>'+(L?"Número de vuelo (opcional)":"Flight number (optional)")+'</label>' +
               '<input type="text" data-f="flight" data-i="'+i+'" value="'+esc(t.flight)+'" placeholder="AA 1234">' +
               '<p class="hint">'+(L?"Si aún no lo tiene, envíelo por WhatsApp antes de viajar: con él seguimos su vuelo."
                                    :"No flight number yet? Send it on WhatsApp before you travel — we use it to track your flight.")+"</p></div>"
             : "") +
-          '<div class="field"><label>'+(L?"Horas adicionales":"Extra hours")+'</label>' +
-            '<select data-f="horas" data-i="'+i+'">'+horasOpts(t.horas||0)+"</select></div>" +
+          '<div class="field full bhoras" data-bh="'+i+'">' +
+            '<p class="bh-t" id="bht'+i+'">'+(L?"Horas extra de paradas <small>(opcional · "+money(CFG.horaExtra)+" por hora)</small>"
+                                             :"Extra hours for stops <small>(optional · "+money(CFG.horaExtra)+" per hour)</small>")+"</p>" +
+            '<div class="bh-chips" role="group" aria-labelledby="bht'+i+'">'+horasChips(i, t.horas||0)+"</div></div>" +
         "</div>" +
         '<div class="btrip-av" data-av="'+i+'"></div>' +
         '<p class="err" data-err="'+i+'"></p>' +
@@ -6046,6 +6071,22 @@ const MSG = {
 
     box.querySelectorAll("[data-del]").forEach(b =>
       b.addEventListener("click", () => removeTrip(+b.dataset.del)));
+    if(HORAS_PULSO && "IntersectionObserver" in window){
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if(e.isIntersecting){ io.unobserve(e.target); if(!e.target.querySelector(".bh-c.on:not(.bh-0)")) e.target.classList.add("brilla"); }
+      }), {threshold:.6});
+      box.querySelectorAll(".bhoras").forEach(w => io.observe(w));
+    }
+    box.querySelectorAll(".bh-c").forEach(b =>
+      b.addEventListener("click", () => {
+        const i = +b.dataset.i; if(!CART[i]) return;
+        CART[i].horas = +b.dataset.h || 0;
+        b.parentElement.querySelectorAll(".bh-c").forEach(x => {
+          const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on);
+        });
+        b.closest(".bhoras").classList.remove("brilla");
+        recalcCart(); refreshTripPrices(); saveCart(); renderCart();
+      }));
     box.querySelectorAll("[data-vip]").forEach(c =>
       c.addEventListener("change", () => {
         CART[+c.dataset.vip].tier = c.checked ? "vip" : "std";
@@ -6083,7 +6124,7 @@ const MSG = {
   /* p35: «Escoja su servicio» en el pago, como Travesía. Estándar viene marcado y destacado;
      VIP es opcional y se ve más suave. Escoger uno lo aplica a todos los viajes del carrito
      (con 2 o más viajes, cada viaje conserva su casilla VIP para ajustarlo uno por uno). */
-  let VIP_PULSO = false;
+  let VIP_PULSO = false, HORAS_PULSO = false;
   function pintarServicio(){
     const box = $("#bSvc"); if(!box) return;
     if(!CART.length){ box.hidden = true; box.innerHTML = ""; return; }
@@ -6125,7 +6166,7 @@ const MSG = {
       CART.map((t,i) => {
         const v = CFG.vehiculos[t.veh];
         return '<div class="bsum-r"><span><b>' + (varios ? (i+1) + ". " : "") + escHtml(conHotel(t.from, t.hf)) + " → " + escHtml(conHotel(t.to, t.ht)) +
-          "</b> · " + v.nombre + (t.tier === "vip" ? " · VIP" : "") +
+          "</b> · " + v.nombre + (t.tier === "vip" ? " · VIP" : "") + (t.horas ? " · +" + t.horas + " h" : "") +
           (varios ? '<label class="bsum-v"><input type="checkbox" data-vips="' + i + '" aria-label="' + (L ? "Agregar Tropical Experts VIP al tramo " : "Add Tropical Experts VIP to trip ") + (i+1) + '"' + (t.tier === "vip" ? " checked" : "") + ">" +
                     (L ? "Agregar Tropical Experts VIP " : "Add Tropical Experts VIP ") + "<em>+" + money(CFG.vipExtra) + "</em></label>" : "") +
           "</span><i>" + money(t.usd) + "</i></div>";
@@ -6551,11 +6592,22 @@ const MSG = {
     ["NZ","Nueva Zelanda","New Zealand"],["BR","Brasil","Brazil"],["AR","Argentina","Argentina"],["CL","Chile","Chile"],
     ["CO","Colombia","Colombia"],["PA","Panamá","Panama"],["GT","Guatemala","Guatemala"],["IL","Israel","Israel"],
     ["JP","Japón","Japan"],["KR","Corea del Sur","South Korea"],["",'Otro','Other']];
+  /* País por la región del idioma del navegador (en-US, en-CA, es-MX, de-DE…), solo si está en la lista. */
+  function paisNavegador(){
+    try{
+      const ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      for(const l of ls){
+        const m = /^[a-z]{2,3}-([A-Z]{2})\b/i.exec(l || "");
+        if(m){ const c = m[1].toUpperCase(); if(PAISES.some(p => p[0] === c)) return c; }
+      }
+    }catch(e){}
+    return "";
+  }
   function renderCountries(){
     const sel = $("#bCountry"); if(!sel) return;
     const L = LANG === "es", actual = sel.value;
     sel.innerHTML = PAISES.map(p => '<option value="'+p[0]+'">'+(L ? p[1] : p[2])+"</option>").join("");
-    sel.value = actual || (L ? "CR" : "US");
+    sel.value = actual || paisNavegador() || (L ? "CR" : "US");
     if(sel.selectedIndex < 0) sel.value = "";
   }
   function showOrder(orden){
