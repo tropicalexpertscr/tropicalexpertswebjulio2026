@@ -3090,7 +3090,7 @@ const ROUTES = [
   {hub:"sjo", from:"San José centro", to:"Jacó", p5:195, p9:210, p12:265, h:1.75},
   {hub:"sjo", from:"San José centro", to:"Herradura · Los Sueños", p5:200, p9:240, p12:270, h:1.5},
   {hub:"sjo", from:"San José centro", to:"Esterillos", p5:215, p9:260, p12:345, h:2.5},
-  {hub:"sjo", from:"San José centro", to:"Monteverde", p5:240, p9:285, p12:370, h:3.5},
+  {hub:"sjo", from:"San José centro", to:"Monteverde", p5:240, p9:305, p12:390, h:3.5},
   {hub:"sjo", from:"San José centro", to:"San Gerardo de Dota", p5:240, p9:285, p12:335, h:2.5},
   {hub:"sjo", from:"San José centro", to:"La Fortuna", p5:250, p9:295, p12:380, h:3.25},
   {hub:"sjo", from:"San José centro", to:"Manuel Antonio", p5:250, p9:295, p12:380, h:3.0},
@@ -3248,7 +3248,7 @@ const ROUTES = [
   {hub:"mtv", from:"Monteverde", to:"Herradura · Los Sueños", p5:235, p9:280, p12:365, h:2.75},
   {hub:"mtv", from:"Monteverde", to:"Río Celeste", p5:275, p9:345, p12:395, h:3.0},
   {hub:"mtv", from:"Monteverde", to:"Jacó", p5:240, p9:285, p12:370, h:2.75},
-  {hub:"mtv", from:"Monteverde", to:"San José centro", p5:240, p9:285, p12:370, h:3.75},
+  {hub:"mtv", from:"Monteverde", to:"San José centro", p5:240, p9:305, p12:390, h:3.75},
   {hub:"mtv", from:"Monteverde", to:"La Fortuna", p5:255, p9:300, p12:385, h:3.25},
   {hub:"mtv", from:"Monteverde", to:"Hacienda Pinilla", p5:270, p9:315, p12:400, h:3.0},
   {hub:"mtv", from:"Monteverde", to:"JW Marriott Guanacaste", p5:270, p9:315, p12:400, h:3.0},
@@ -5160,6 +5160,9 @@ const MSG = {
 
   const norm = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const hotelsIn = z => HOTELES.filter(h => h.z === z);
+  /* p52: sinónimos de búsqueda por zona */
+  const ZONA_ALIAS = {"San José centro":"san jose city|downtown san jose|san jose centro|san jose downtown|ciudad de san jose|centro de san jose|san jose capital"};
+  const buscaTxt = o => norm(o.label) + (o.t === "zone" && ZONA_ALIAS[o.v] ? "|" + ZONA_ALIAS[o.v] : "");
 
   // opciones disponibles para cada campo: zonas + los hoteles de esas zonas
   function optsFor(which){
@@ -5182,7 +5185,7 @@ const MSG = {
     }
     const nq = norm(q || "");
     const all = optsFor(which);
-    const hits = nq ? all.filter(o => norm(o.label).indexOf(nq) !== -1) : all;
+    const hits = nq ? all.filter(o => buscaTxt(o).indexOf(nq) !== -1) : all;
     if(!hits.length){
       list.innerHTML = '<li class="cbox-none">'+
         (L?"No encontramos ese lugar. Escríbanos por WhatsApp y se lo cotizamos.":
@@ -5275,7 +5278,7 @@ const MSG = {
     if(!hid || !inp || hid.value) return;
     const t = norm(inp.value.trim()); if(!t) return;
     if(which === "to" && !$("#qFrom").value) return;
-    const m = optsFor(which).filter(o => norm(o.label) === t);
+    const m = optsFor(which).filter(o => norm(o.label) === t || (o.t === "zone" && ZONA_ALIAS[o.v] && ZONA_ALIAS[o.v].split("|").indexOf(t) !== -1));
     if(!m.length || m.some(o => o.v !== m[0].v)) return;
     const o = m.find(x => x.t === "hotel") || m[0];
     hid.value = o.v; inp.value = o.label;
