@@ -246,7 +246,7 @@ html body a.btn--wa svg,html body a.hdr-wa svg,html body a.hdr-wa span{color:#7F
 @media (max-width:480px){.bh-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.bhoras.brilla .bh-c:not(.on){animation:none}}
 </style>
-</head>
+<style id="p54wa">html body a.hdr-wa,html body a.btn--wa,html body .btn--wa{background:#25D366!important;border:1px solid #25D366!important;color:#06301A!important;box-shadow:0 4px 14px rgba(37,211,102,.28)!important;text-shadow:none!important;animation:none!important;filter:none!important}html body a.hdr-wa svg,html body a.hdr-wa span,html body .btn--wa svg{color:#06301A!important;fill:#06301A!important}html body a.hdr-wa:hover,html body .btn--wa:hover{background:#3BE07C!important;border-color:#3BE07C!important}html body .wa,html body .waf{background:#25D366!important;border:1px solid #25D366!important;color:#06301A!important}html body .wa svg,html body .waf svg{color:#06301A!important;fill:#06301A!important}</style></head>
 <body>
 
 
@@ -954,6 +954,21 @@ font-size:.72rem;color:var(--muted-2);margin-left:auto}
   content:"";position:absolute;left:11px;top:15px;width:5px;height:1px;background:var(--brass);
 }
 .cbox-none{padding:13px 11px;color:var(--muted-2);font-size:.87rem}
+/* p54: lista del buscador ordenada: nombre arriba, zona en pastilla dorada */
+.cbox-list li[data-v]{flex-direction:column;align-items:flex-start;gap:5px;padding:10px 12px;border-radius:8px;font-size:1rem;color:var(--bone)}
+.cbox-list li.hotel{color:var(--bone);padding-left:12px}
+.cbox-list li.hotel::before{display:none;content:none}
+.cbox-list li[data-v] > span:first-child{flex:none;font-weight:500;line-height:1.3}
+.cbox-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cbox-pill{font-size:.74rem;line-height:1.5;color:#F3D98B;background:rgba(232,196,74,.10);border:1px solid rgba(232,196,74,.34);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.cbox-from{font-size:.78rem;color:var(--brass-hi);font-weight:600;white-space:nowrap}
+.cbox-list li.zone > span:first-child{font-weight:600}
+.cbox-list li.zone[data-v]{flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}
+.cbox-list li + li[data-v]{margin-top:2px}
+.cbox-list{max-height:min(56vh,420px)}
+.hx-finder .cbox-list{max-height:min(56vh,420px)}
+@media (max-width:560px){.hx-finder .q-od:has(.cbox-list.open) .q-swap{visibility:hidden}}
+
 .cbox-head{
   padding:9px 11px 5px;font-family:var(--f-cond);text-transform:uppercase;
   letter-spacing:.16em;font-size:.68rem;color:var(--brass);
@@ -5264,7 +5279,10 @@ const MSG = {
   const hotelsIn = z => HOTELES.filter(h => h.z === z);
   /* p52: sinónimos de búsqueda por zona */
   const ZONA_ALIAS = {"San José centro":"san jose city|downtown san jose|san jose centro|san jose downtown|ciudad de san jose|centro de san jose|san jose capital"};
-  const buscaTxt = o => norm(o.label) + (o.t === "zone" && ZONA_ALIAS[o.v] ? "|" + ZONA_ALIAS[o.v] : "");
+  const buscaTxt = o => norm(o.label) + (o.t === "zone" && ZONA_ALIAS[o.v] ? "|" + ZONA_ALIAS[o.v] : "") +
+                        (o.t === "hotel" ? "|" + norm(placeName(o.v)) : "");
+  /* p54: zonas que salen primero cuando la casilla está vacía */
+  const FIJAS = ["SJO","LIR","La Fortuna","San José centro"];
 
   // opciones disponibles para cada campo: zonas + los hoteles de esas zonas
   function optsFor(which){
@@ -5273,7 +5291,7 @@ const MSG = {
     zones.forEach(z => {
       const r = which === "from" ? null : findRoute($("#qFrom").value, z);
       out.push({t:"zone", v:z, label:placeName(z), sub:r ? money(r.p5) : ""});
-      hotelsIn(z).forEach(h => out.push({t:"hotel", v:z, label:h.n, sub:placeName(z)}));
+      hotelsIn(z).forEach(h => out.push({t:"hotel", v:z, label:h.n, sub:placeName(z), p:r ? money(r.p5) : ""}));
     });
     return out;
   }
@@ -5285,9 +5303,25 @@ const MSG = {
       list.innerHTML = '<li class="cbox-none">'+(L?"Escoja primero de dónde sale.":"Choose where you are leaving from first.")+"</li>";
       return;
     }
-    const nq = norm(q || "");
+    const nq = norm(q || "").trim();
     const all = optsFor(which);
-    const hits = nq ? all.filter(o => buscaTxt(o).indexOf(nq) !== -1) : all;
+    /* p54: con texto, todas las palabras deben aparecer ("hyatt pinares", "marriott fortuna");
+       orden: zonas, luego lo que empieza con el texto, luego lo que lo contiene; máximo 8.
+       Sin texto: solo zonas (los hoteles salen al escribir), con las principales arriba al salir. */
+    let hits;
+    if(nq){
+      const pal = nq.split(/\s+/).filter(Boolean);
+      const nota = o => { const n = norm(o.label), b = buscaTxt(o);
+        return (o.t === "zone" ? 0 : 4) + (n.indexOf(nq) === 0 ? 0 : (b.indexOf(nq) !== -1 ? 1 : 2)); };
+      hits = all.map((o,k) => ({o:o, k:k}))
+                .filter(x => { const b = buscaTxt(x.o); return pal.every(w => b.indexOf(w) !== -1); })
+                .sort((a,b) => (nota(a.o) - nota(b.o)) || (a.k - b.k))
+                .map(x => x.o).slice(0, 8);
+    }else{
+      const zonas = all.filter(o => o.t === "zone");
+      hits = FIJAS.map(v => zonas.find(o => o.v === v)).filter(Boolean)
+            .concat(zonas.filter(o => FIJAS.indexOf(o.v) === -1).sort((a,b) => a.label.localeCompare(b.label, LANG)));
+    }
     if(!hits.length){
       list.innerHTML = '<li class="cbox-none">'+
         (L?"No encontramos ese lugar. Escríbanos por WhatsApp y se lo cotizamos.":
@@ -5297,10 +5331,16 @@ const MSG = {
     let html = "";
     if(!nq) html += '<li class="cbox-head" style="cursor:default">'+
       (which==="from" ? (L?"Puntos de salida":"Departure points") : (L?"Destinos y hoteles":"Destinations and hotels"))+"</li>";
-    hits.slice(0,400).forEach((o,i) => {
+    const desde = L ? "desde " : "from ";
+    /* p54: título de la lista "Hacia" sin texto: solo zonas, el hotel se escribe */
+    if(!nq && which === "to") html = html.replace(L ? "Destinos y hoteles" : "Destinations and hotels", L ? "Destinos · escriba el nombre del hotel" : "Destinations · type a hotel name");
+    hits.forEach((o,i) => {
+      const precio = o.t === "zone" ? o.sub : o.p;
+      const meta = (o.t === "hotel" ? '<span class="cbox-pill">'+o.sub+"</span>" : "") +
+                   (precio ? '<span class="cbox-from">'+desde+precio+"</span>" : "");
       html += '<li class="'+o.t+'" role="option" data-v="'+o.v+'" data-l="'+
               o.label.replace(/"/g,"&quot;")+'" data-i="'+i+'">'+
-              "<span>"+o.label+"</span>"+(o.sub?"<small>"+o.sub+"</small>":"")+"</li>";
+              "<span>"+o.label+"</span>"+(meta?'<span class="cbox-meta">'+meta+"</span>":"")+"</li>";
     });
     list.innerHTML = html;
     list.querySelectorAll("li[data-v]").forEach(li =>
@@ -5318,6 +5358,12 @@ const MSG = {
     if(which === "from"){
       window.TE_FROM_OK = true;   /* p34: el cliente ya escogió su origen */
       $("#qTo").value = ""; $("#qToInput").value = "";
+      /* p54: pasa directo a "Hacia" con su lista abierta */
+      setTimeout(() => { const h = $("#qToInput"); if(h){ try{ h.focus({preventScroll:true}); }catch(e){ h.focus(); } } }, 60);
+    }
+    if(which === "to" && window.matchMedia && window.matchMedia("(max-width:560px)").matches){
+      /* p54: en celular baja a pasajeros y al botón de precios */
+      setTimeout(() => { const b = $("#qNext"); if(b){ try{ b.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){} } }, 120);
     }
     $("#errRoute").classList.remove("show");
     const f = $("#qFrom").value, t = $("#qTo").value;
