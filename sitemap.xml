@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://www.tropicalexpertscostarica.com/blog</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://www.tropicalexpertscostarica.com/private-driver-costa-rica</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -176,7 +176,7 @@
   </url>
   <url>
     <loc>https://www.tropicalexpertscostarica.com/es/blog</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -321,6 +321,42 @@
   <url>
     <loc>https://www.tropicalexpertscostarica.com/es/blog/la-fortuna-a-tamarindo</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.tropicalexpertscostarica.com/blog/ilt-costa-rica-cerro</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.tropicalexpertscostarica.com/es/blog/ilt-costa-rica-cerro</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.tropicalexpertscostarica.com/blog/sjo-a-tamarindo</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.tropicalexpertscostarica.com/es/blog/sjo-a-tamarindo</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.tropicalexpertscostarica.com/blog/sjo-a-manuel-antonio</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.tropicalexpertscostarica.com/es/blog/sjo-a-manuel-antonio</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
