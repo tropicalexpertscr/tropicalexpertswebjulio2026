@@ -587,7 +587,7 @@ p{margin:0}
     if(pax() > v.max){ msg("The " + v.n + " carries up to " + v.max + " passengers. " + (veh() === "maxus" ? "For larger groups, message us on WhatsApp." : "Choose a larger vehicle."), true); return; }
     if(!$("fTerm").checked){ msg("Please accept the Terms and Conditions.", true); $("fTerm").focus(); return; }
     var cerrada = fechas().filter(soloWa)[0];
-    if(cerrada){ msg("For high-season dates (December 15 – January 10) we confirm each booking personally on WhatsApp to secure your driver. Use the green button and we will reply promptly with availability and the payment link.", true); return; }
+    if(cerrada){ msg(cerrada <= "2026-12-31" ? "We are fully booked through December 31. We would be glad to drive you from January 1 on: please choose a later first day, or use the green button to ask on WhatsApp in case a spot opens up." : "Only a few spots are left from January 1 to 10, so we confirm each booking personally on WhatsApp. Use the green button and we will reply promptly with availability and the payment link.", true); return; }
     var hh = horasHasta();
     if(hh !== null && hh < 0){ msg("That pick-up time has already passed (Costa Rica time).", true); return; }
     if(hh !== null && hh < C.minHoras){ msg("Your trip starts in less than " + C.minHoras + " hours: please message us on WhatsApp so we confirm a driver before you pay.", true); return; }
