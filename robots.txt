@@ -1,6 +1,14 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
+# Rastreadores de Meta y Majestic: todo el sitio abierto, menos los miles de
+# enlaces de reserva "/?from=...&to=..." que muestran siempre la misma portada.
+User-agent: meta-externalagent
+User-agent: meta-webindexer
+User-agent: MJ12bot
+Allow: /
+Disallow: /?
 Disallow: /api/
 
 Sitemap: https://www.tropicalexpertscostarica.com/sitemap.xml
