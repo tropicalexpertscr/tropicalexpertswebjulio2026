@@ -246,7 +246,7 @@ html body a.btn--wa svg,html body a.hdr-wa svg,html body a.hdr-wa span{color:#7F
 @media (max-width:480px){.bh-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.bhoras.brilla .bh-c:not(.on){animation:none}}
 </style>
-<style id="p54wa">html body a.hdr-wa,html body a.btn--wa,html body .btn--wa{background:#25D366!important;border:1px solid #25D366!important;color:#06301A!important;box-shadow:0 4px 14px rgba(37,211,102,.28)!important;text-shadow:none!important;animation:none!important;filter:none!important}html body a.hdr-wa svg,html body a.hdr-wa span,html body .btn--wa svg{color:#06301A!important;fill:#06301A!important}html body a.hdr-wa:hover,html body .btn--wa:hover{background:#3BE07C!important;border-color:#3BE07C!important}html body .wa,html body .waf{background:#25D366!important;border:1px solid #25D366!important;color:#06301A!important}html body .wa svg,html body .waf svg{color:#06301A!important;fill:#06301A!important}</style><script>/* p57: textos de temporada que se quitan solos al pasar la fecha (hora de Costa Rica) */
+<style id="p54wa">html body a.hdr-wa,html body a.btn--wa,html body .btn--wa{background:#25D366!important;border:1px solid #25D366!important;color:#06301A!important;box-shadow:0 4px 14px rgba(37,211,102,.28)!important;text-shadow:none!important;animation:none!important;filter:none!important}html body a.hdr-wa svg,html body a.hdr-wa span,html body a.btn--wa svg,html body .btn--wa svg{color:#06301A!important;fill:#06301A!important}html body a.hdr-wa:hover,html body .btn--wa:hover{background:#3BE07C!important;border-color:#3BE07C!important}html body .wa,html body .waf{background:#25D366!important;border:1px solid #25D366!important;color:#06301A!important}html body .wa svg,html body .waf svg{color:#06301A!important;fill:#06301A!important}</style><script>/* p57: textos de temporada que se quitan solos al pasar la fecha (hora de Costa Rica) */
 (function(){var h=new Date(Date.now()-216e5).toISOString().slice(0,10),P=[["2026-12-31", "Our calendar is full through December 31, 2026. ", ""], ["2026-12-31", "Nuestra agenda está llena hasta el 31 de diciembre de 2026. ", ""], ["2027-01-10", "From January 1 to 10, 2027 only a few spots are left and we confirm each booking personally on WhatsApp: the site prepares the message with all your trip details and we reply promptly with availability and the payment link. For other dates, a week ahead is ideal;", "A week ahead is ideal;"], ["2027-01-10", "Del 1 al 10 de enero de 2027 quedan pocos espacios y confirmamos cada reserva de forma personal por WhatsApp: la página le prepara el mensaje con todos los datos de su viaje y le respondemos a la mayor brevedad con la disponibilidad y el enlace de pago. Para otras fechas, lo ideal es una semana;", "Lo ideal es una semana;"], ["2026-12-31", "From January 1, if your trip leaves", "If your trip leaves"], ["2026-12-31", "A partir del 1 de enero, si su viaje sale", "Si su viaje sale"]].filter(function(p){return h>p[0]});window.teVence=function(s){P.forEach(function(p){s=s.split(p[1]).join(p[2])});return s};if(!P.length)return;function r(){document.querySelectorAll('script[type="application/ld+json"]').forEach(function(e){var n=teVence(e.textContent);if(n!==e.textContent)e.textContent=n});var w=document.createTreeWalker(document.body,4),t;while(t=w.nextNode()){if(/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName))continue;var n=teVence(t.nodeValue);if(n!==t.nodeValue)t.nodeValue=n}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",r);else r()})();</script>
 </head>
 <body>
@@ -1431,6 +1431,27 @@ a.soc:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateY
   font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
 #urgBox .urg-go:hover{color:#fff}
 #urgBox .urg-note{margin:12px 0 0;font-size:.78rem;color:var(--muted,#a9a29b)}
+#urgBox .urg-wa svg{margin-right:8px;flex-shrink:0}
+html body #urgBox .urg-wa svg,html body .te-fe-b svg,html body .te-aviso .btn--wa svg,html body #bNext.btn--wa svg{color:#06301A!important;fill:#06301A!important;filter:none!important;opacity:1!important}
+/* ---- p59: estado de las fechas (portada) y aviso fijo en la reserva ---- */
+.te-fe{margin:12px 0 0;padding:10px 12px;border:1px solid var(--brass-line);border-radius:10px;background:rgba(232,196,74,.06)}
+.te-fe[hidden],.te-aviso[hidden]{display:none!important}
+.te-fe-l{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:4px 0;font-size:.86rem;line-height:1.3;color:#F6F2E9}
+.te-fe-l b{font-weight:700;white-space:nowrap}
+@media (max-width:345px){.te-fe{padding:9px 9px}.te-fe-l{font-size:.76rem;gap:6px}.te-fe-l b::before{margin-right:5px}}
+.te-fe-l b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px}
+.te-fe-no b{color:#F0A394}.te-fe-few b{color:var(--brass-hi)}.te-fe-ok b{color:#7FD6A4}
+.te-fe-b.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:6px 0;min-height:44px;padding:9px 14px}
+.te-aviso{border-radius:10px;padding:14px;border:1px solid var(--brass);background:rgba(232,196,74,.09)}
+.te-aviso b{display:block;font-size:1.05rem;color:var(--brass-hi);margin-bottom:4px}
+.te-aviso p{margin:0 0 12px;font-size:.92rem;line-height:1.45;color:#F6F2E9}
+.te-aviso .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px}
+.te-aviso--solo p{margin-bottom:0}
+.te-aviso--no{border-color:rgba(224,144,128,.6);background:rgba(194,91,74,.14)}
+.te-aviso--no b{color:#F0A394}
+#bNext.btn--wa{display:flex;align-items:center;justify-content:center;gap:8px}
+#bNext.te-lleno{background:rgba(194,91,74,.18)!important;border:1px solid rgba(224,144,128,.6)!important;color:#F6D3CB!important;box-shadow:none!important;animation:none!important}
+#bNext.te-lleno::before{display:none}
 </style>
 <header class="hdr">
   <div class="wrap hdr-in">
@@ -1965,6 +1986,40 @@ a.soc:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateY
           <button type="button" class="btn btn--solid btn--wide bk-go" id="qNext"><span class="bk-s" data-i18n="q.next" data-es="Ver precios y">See prices &amp;</span> <span class="bk-b" data-i18n="q.nextB" data-es="reservar">Book</span></button>
           <p class="q-trust"><span class="q-trust-a"><span class="q-trust-s" aria-hidden="true">★★★★★</span> <span class="q-pl"><svg class="g-ic" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.7-3.9-12.4-9.1H4.3v5.7C7.9 41 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.1c-.4-1.3-.7-2.7-.7-4.1s.2-2.8.7-4.1v-5.7H4.3C2.8 17.1 2 20.4 2 24s.8 6.9 2.3 9.8l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C35 4.3 30 2 24 2 15.4 2 7.9 7 4.3 14.2l7.3 5.7c1.7-5.2 6.6-9.1 12.4-9.1z"/></svg><b>5.0</b> Google</span> <span class="q-pl"><svg class="ta-ic" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#34E0A1"/><circle cx="15" cy="26" r="8.5" fill="#fff" stroke="#000" stroke-width="2.2"/><circle cx="33" cy="26" r="8.5" fill="#fff" stroke="#000" stroke-width="2.2"/><circle cx="15" cy="26" r="3.8" fill="#000"/><circle cx="33" cy="26" r="3.8" fill="#000"/><path d="M5 17.5c3-4.6 8-7 14-7h10c6 0 11 2.4 14 7-4-1.6-8-1.6-12 1.2L24 22l-5-3.3c-4-2.8-8-2.8-14-1.2z" fill="#000"/></svg><b>5.0</b> Tripadvisor</span></span> <span class="q-trust-b" data-i18n="q.trust3" data-es="Licencia ICT #3946-2025">ICT license #3946-2025</span></p>
           <p class="q-guar" data-i18n="q.trust2" data-es="Precio al instante · Cancelación gratis hasta 48 h · Impuestos incluidos">Instant price · Free cancellation up to 48 h · Taxes included</p>
+          <!-- p59: estado de las fechas de temporada; se quita solo al vencer cada rango -->
+          <div class="te-fe" data-tefe="home"></div>
+          <script>
+          /* Fechas de temporada alta (UNICO lugar en la pagina; debe ser IGUAL a CONFIG.SOLO_WHATSAPP en Codigo.gs).
+             tipo "lleno": agenda llena · tipo "pocos": quedan pocos espacios, se cotiza por WhatsApp */
+          window.TE_RANGOS=[
+            { desde:"2026-12-15", hasta:"2026-12-31", activaDesde:"2026-10-24", tipo:"lleno" },
+            { desde:"2027-01-01", hasta:"2027-01-10", activaDesde:"2026-12-22", tipo:"pocos" }
+          ];
+          window.teFechas=function(l){
+            var L=l==="es",hoy=new Date(Date.now()-216e5).toISOString().slice(0,10),
+                R=window.TE_RANGOS.filter(function(r){return hoy<=r.hasta&&hoy>=r.activaDesde;}),
+                M=function(f){return new Date(f+"T12:00:00").toLocaleDateString(L?"es-CR":"en-US",{month:"long"});},
+                D=function(f){return +f.slice(8);},h="",u="";
+            R.forEach(function(r){
+              if(r.hasta>u)u=r.hasta;
+              if(r.tipo==="lleno")
+                h+='<p class="te-fe-l te-fe-no"><span>'+(hoy===r.hasta?(L?"Hoy, "+D(r.hasta)+" de "+M(r.hasta):"Today, "+M(r.hasta)+" "+D(r.hasta)):(L?"Hasta el "+D(r.hasta)+" de "+M(r.hasta):"Through "+M(r.hasta)+" "+D(r.hasta)))+'</span><b>'+(L?"Agenda llena":"Fully booked")+'</b></p>';
+              else{
+                var ran=L?"del "+D(r.desde)+" al "+D(r.hasta)+" de "+M(r.hasta):M(r.desde)+" "+D(r.desde)+"–"+D(r.hasta),
+                    msg=L?"Hola, buen día. Deseo cotizar un traslado privado "+ran+".\nRuta: {R}\nFecha: \nNúmero de personas: ":"Hello, I would like a quote for a private transfer, "+ran+".\nRoute: {R}\nDate: \nNumber of people: ";
+                h+='<p class="te-fe-l te-fe-few"><span>'+(L?"Del "+D(r.desde)+" al "+D(r.hasta)+" de "+M(r.hasta):M(r.desde)+" "+D(r.desde)+"–"+D(r.hasta))+'</span><b>'+(L?"Pocos espacios":"Few spots left")+'</b></p>'+
+                   '<a class="btn btn--wa te-fe-b" target="_blank" rel="noopener" data-msg="'+msg+'" href="https://wa.me/50684867057?text='+encodeURIComponent(msg.replace("{R}",""))+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-1.2 1.3-1.1 3 .3 4.9 1.3 1.9 3 3.5 5.5 4.4 1.6.6 2.6.6 3.4.4.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.8-1.3-4.4 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.6 8.3-8 8.3z"/></svg><span>'+(L?"Cotizar por WhatsApp":"Get a quote on WhatsApp")+'</span></a>';
+              }
+            });
+            if(u){var n=new Date(new Date(u+"T12:00:00Z").getTime()+864e5).toISOString().slice(0,10);
+              h+='<p class="te-fe-l te-fe-ok"><span>'+(L?"Desde el "+D(n)+" de "+M(n):"From "+M(n)+" "+D(n))+'</span><b>'+(L?"Reserve en línea":"Book online")+'</b></p>';}
+            document.querySelectorAll("[data-tefe]").forEach(function(e){e.innerHTML=h;e.hidden=!h;});
+          };
+          (function(){var l="en";try{var q=/[?&]lang=(es|en)/.exec(location.search);l=q?q[1]:(localStorage.getItem("te_lang")||"en");}catch(e){}window.teFechas(l);})();
+          document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".te-fe-b");if(!a)return;
+            var f=document.getElementById("qFromInput"),t=document.getElementById("qToInput"),r=f&&t&&f.value&&t.value?f.value+" → "+t.value:"";
+            a.href="https://wa.me/50684867057?text="+encodeURIComponent(a.dataset.msg.replace("{R}",r));});
+          </script>
         </div>
 
         <!-- PASO 2 · el vehículo recomendado para ese grupo, con su precio (y el botón para ver los más grandes) -->
@@ -2918,10 +2973,7 @@ const CFG = {
   // La regla se enciende sola el día "activaDesde" a las 00:00 hora de Costa Rica; antes de esa
   // fecha esas fechas se reservan normal. Puede agregar más rangos separados por coma.
   // OJO: debe ser IGUAL a CONFIG.SOLO_WHATSAPP en Codigo.gs.
-  soloWhatsApp: [
-    { desde:"2026-12-15", hasta:"2026-12-31", activaDesde:"2026-10-24", tipo:"lleno" },  // agenda llena (Johnson, 22-dic)
-    { desde:"2027-01-01", hasta:"2027-01-10", activaDesde:"2026-12-22", tipo:"pocos" }   // pocos espacios (Johnson, 22-dic)
-  ],
+  soloWhatsApp: window.TE_RANGOS || [],   // las fechas se editan arriba, en window.TE_RANGOS (junto al buscador)
   // Disponibilidad manual: fechas cerradas (AAAA-MM-DD) y días de alta demanda ("Últimas unidades")
   fechasBloqueadas: [],
   altaDemanda:      [],
@@ -6268,6 +6320,7 @@ const MSG = {
             '<input type="date" data-f="date" data-i="'+i+'" value="'+esc(t.date)+'" min="'+hoyISO()+'"></div>' +
           '<div class="field"><label>'+(L?"Hora de recogida":"Pick-up time")+'</label>' +
             '<input type="time" data-f="time" data-i="'+i+'" value="'+esc(t.time)+'"></div>' +
+          '<div class="field full te-aviso" data-tw="'+i+'" aria-live="polite" hidden></div>' +
           '<div class="field full"><label>'+(L?"Recogida — hotel o dirección":"Pick-up — hotel or address")+'</label>' +
             '<input type="text" data-f="pick" data-i="'+i+'" value="'+esc(t.pick)+'" placeholder="'+
             (L?"Hotel, aeropuerto o dirección exacta":"Hotel, airport or exact address")+'"></div>' +
@@ -6433,6 +6486,7 @@ const MSG = {
   function pasoActual(){ const p2 = $("#bPaso2"); return p2 && !p2.hidden ? 2 : 1; }
   function continuarPaso1(){
     limpiarAvisos();
+    if(tramosTemporada().length){ cotizarTemporada(); return; }   // p59: sin pedir mas datos, directo a WhatsApp
     if(!validateBook(true)) return;
     if(tramosTemporada().length){ abrirUrgente("temporada"); return; }   // temporada alta: solo WhatsApp
     if(tramosUrgentes().length){ abrirUrgente("urgente"); return; }      // menos de 12 horas: solo WhatsApp
@@ -6450,11 +6504,57 @@ const MSG = {
     });
     updateBTotal();
   }
+  const WA_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-1.2 1.3-1.1 3 .3 4.9 1.3 1.9 3 3.5 5.5 4.4 1.6.6 2.6.6 3.4.4.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.8-1.3-4.4 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.6 8.3-8 8.3z"/></svg>';
+  /* p59: aviso que se queda a la vista debajo de la fecha mientras la fecha sea de temporada alta */
+  function pintarAvisoFecha(i, t){
+    const box = document.querySelector('[data-tw="'+i+'"]'); if(!box) return;
+    const st = t.date ? availability(t.date) : "", L = LANG === "es";
+    box.hidden = st !== "wap" && st !== "full";
+    if(box.hidden){ box.innerHTML = ""; return; }
+    const r = CFG.soloWhatsApp.find(x => t.date >= x.desde && t.date <= x.hasta), mes = fechaLarga(r.hasta, L),
+          sig = fechaLarga(new Date(new Date(r.hasta + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10), L);
+    if(st === "full"){
+      box.className = "field full te-aviso te-aviso--no";
+      box.innerHTML = "<b>" + (L ? "Agenda llena hasta el " + mes : "Fully booked through " + mes) + "</b><p>" +
+        (L ? "No contamos con disponibilidad para esta fecha. Escoja una fecha a partir del " + sig + "."
+           : "We have no availability for this date. Please choose a date from " + sig + " on.") + "</p>" +
+        '<button type="button" class="btn btn--ghost" data-tw-f="'+i+'">' + (L ? "Cambiar la fecha" : "Change the date") + "</button>";
+      box.querySelector("[data-tw-f]").addEventListener("click", () => {
+        const f = document.querySelector('#bTrips [data-f="date"][data-i="'+i+'"]'); if(f){ f.focus(); try{ f.showPicker(); }catch(e){} } });
+    } else {
+      const conLleno = tramosTemporada().some(x => tipoTemporada(x.date) === "lleno");
+      box.className = "field full te-aviso te-aviso--few" + (conLleno ? " te-aviso--solo" : "");
+      box.innerHTML = "<b>" + (L ? "Pocos espacios: del " + Number(r.desde.slice(8)) + " al " + mes : "Few spots left: " + fechaLarga(r.desde, L) + "–" + Number(r.hasta.slice(8))) + "</b><p>" +
+        (conLleno ? (L ? "Para cotizar estas fechas por WhatsApp, primero cambie la fecha del viaje que tiene la agenda llena, o quítelo."
+                       : "To get a quote for these dates on WhatsApp, first change the date of the trip that is fully booked, or remove it.")
+         : L ? "Para estas fechas le cotizamos por WhatsApp. Un solo clic: el mensaje ya lleva los datos de su viaje."
+           : "For these dates we quote your trip on WhatsApp. Just one tap: the message already includes your trip details.") + "</p>" +
+        (conLleno ? "" : '<button type="button" class="btn btn--wa" data-tw-w>' + WA_SVG + "<span>" + (L ? "Cotizar por WhatsApp" : "Get a quote on WhatsApp") + "</span></button>");
+      const bw = box.querySelector("[data-tw-w]"); if(bw) bw.addEventListener("click", cotizarTemporada);
+    }
+  }
+  function cotizarTemporada(){
+    const L = LANG === "es", tipos = [...new Set(tramosTemporada().map(x => tipoTemporada(x.date)))];
+    if(!tipos.length || tipos.includes("lleno")){ abrirUrgente("temporada"); return; }
+    const u = waLink(orderText(null, { temporada: rangoTemporada(L), tipo: "pocos" }));
+    const w = window.open(u, "_blank"); if(w){ try{ w.opener = null; }catch(e){} } else location.href = u;
+  }
+  /* el boton de continuar dice lo que va a pasar */
+  function botonContinuar(){
+    const b = $("#bNext"); if(!b) return;
+    const L = LANG === "es", tipos = tramosTemporada().map(x => tipoTemporada(x.date));
+    const modo = tipos.includes("lleno") ? "lleno" : tipos.length ? "pocos" : "";
+    b.classList.toggle("btn--wa", modo === "pocos"); b.classList.toggle("te-lleno", modo === "lleno");
+    if(modo === "pocos") b.innerHTML = WA_SVG + "<span>" + (L ? "Cotizar por WhatsApp" : "Get a quote on WhatsApp") + "</span>";
+    else b.textContent = modo === "lleno" ? (L ? "Agenda llena · cambie la fecha" : "Fully booked · change the date") : (L ? "Continuar →" : "Continue →");
+  }
   function pintarDisponibilidad(){
     CART.forEach((t,i) => {
       const el = document.querySelector('[data-av="'+i+'"]');
       if(el) el.innerHTML = t.date ? availPill(availability(t.date)) : "";
+      pintarAvisoFecha(i, t);
     });
+    botonContinuar();
   }
   function updateBTotal(){
     pintarResumen();
@@ -6598,8 +6698,8 @@ const MSG = {
             ? (L ? "Hola, buen día. Vi que su agenda está llena hasta el " + extra.temporada + ". ¿Me podrían avisar si se libera un espacio? Estos son los datos:"
                  : "Hello, I saw you are fully booked through " + extra.temporada + ". Could you let me know if a spot opens up? Here are the details:")
             : extra.tipo === "pocos" || extra.tipo === "mixto"
-            ? (L ? "Hola, buen día. Deseo reservar un traslado (" + extra.temporada + "). Les agradezco confirmarme la disponibilidad. Estos son los datos:"
-                 : "Hello, I would like to book a transfer (" + extra.temporada + "). Could you please confirm availability? Here are the details:")
+            ? (L ? "Hola, buen día. Deseo cotizar un traslado (" + extra.temporada + "). Les agradezco confirmarme el precio y la disponibilidad. Estos son los datos:"
+                 : "Hello, I would like a quote for a transfer (" + extra.temporada + "). Could you please confirm the price and availability? Here are the details:")
             : (L ? "Hola, buen día. Deseo reservar un traslado para Navidad y Fin de Año (" + extra.temporada + "). Les agradezco confirmarme la disponibilidad. Estos son los datos:"
                  : "Hello, I would like to book a transfer for Christmas and New Year (" + extra.temporada + "). Could you please confirm availability? Here are the details:")) + "\n\n";
     } else if(extra && extra.min != null){
@@ -6610,21 +6710,26 @@ const MSG = {
       t = (L ? "Hola, acabo de reservar en su página." : "Hi, I just booked on your website.") + "\n";
       t += (L ? "Orden: " : "Order: ") + (orden || (L ? "(se asigna al confirmar)" : "(assigned on confirmation)")) + "\n\n";
     }
-    t += (L ? "Nombre: " : "Name: ") + (o.nombre || "—") + "\n" + (L ? "Correo: " : "Email: ") + (o.correo || "—") + "\n" +
-         "WhatsApp: " + (o.whatsapp || "—") + "\n" +
+    const coti = !!(extra && extra.temporada);      // p59: en una cotizacion no se mandan lineas vacias
+    const lin = (et, v) => coti && !v ? "" : et + (v || "—") + "\n";
+    t += lin(L ? "Nombre: " : "Name: ", o.nombre) + lin(L ? "Correo: " : "Email: ", o.correo) + lin("WhatsApp: ", o.whatsapp) +
          (L ? "Pasajeros: " : "Passengers: ") + o.adultos + (L?" adultos":" adults") +
          (o.ninos ? ", " + o.ninos + (L?" niños":" children") : "") + "\n" +
-         (L ? "Sillas: " : "Child seats: ") + (L ? o.sillasTexto : o.sillasTexto_en);
+         (coti && !/\d/.test(L ? o.sillasTexto : o.sillasTexto_en) ? "" : (L ? "Sillas: " : "Child seats: ") + (L ? o.sillasTexto : o.sillasTexto_en));
     o.viajes.forEach((v,i) => {
       t += "\n\n" + (i+1) + ") " + (L ? v.origen : v.origen_en) + " → " + (L ? v.destino : v.destino_en) +
            "\n   " + v.fecha + " " + v.hora + " · " + v.vehiculo + " · " + (L ? v.servicio : v.servicio_en) +
            (v.horasExtra ? " · +" + v.horasExtra + " h" : "") + " · " + usd(v.total) +
-           "\n   " + (L ? "Recogida: " : "Pick-up: ") + (v.recogida || "—") +
-           "\n   " + (L ? "Destino: " : "Drop-off: ") + (v.entrega || "—") +
+           (coti && !v.recogida ? "" : "\n   " + (L ? "Recogida: " : "Pick-up: ") + (v.recogida || "—")) +
+           (coti && !v.entrega ? "" : "\n   " + (L ? "Destino: " : "Drop-off: ") + (v.entrega || "—")) +
            (v.vuelo ? "\n   " + (L ? "Vuelo: " : "Flight: ") + v.vuelo
                    : (esAeropuerto(v.origen_k) || esAeropuerto(v.destino_k))
                      ? "\n   " + (L ? "Vuelo: pendiente (por WhatsApp)" : "Flight: pending (via WhatsApp)") : "");
     });
+    if(coti){
+      if(o.notas) t += "\n\n" + (L ? "Notas: " : "Notes: ") + o.notas;
+      return t + "\n\n" + (L ? "Precio que muestra la página: " : "Price shown on the website: ") + usd(o.total) + " USD";
+    }
     t += "\n\n" + (L ? "Notas: " : "Notes: ") + (o.notas || "—");
     t += "\n" + "Total: " + usd(o.total) + " USD" + (L ? " · pago 100 % por enlace seguro" : " · 100 % by secure link");
     return t;
@@ -6686,6 +6791,7 @@ const MSG = {
   function abrirUrgente(modo, temprano){
     const L = LANG === "es";
     const T = $("#urgT"), P = $("#urgP"), W = $("#urgWa"), G = $("#urgGo"), N = $("#urgNote"), tag = $("#urgTag");
+    W.classList.toggle("btn--wa", modo !== "temporada" || !tramosTemporada().some(x => tipoTemporada(x.date) === "lleno"));
     if(modo === "temporada"){
       const rango = rangoTemporada(L);
       const tipos = [...new Set(tramosTemporada().map(x => tipoTemporada(x.date)))];
@@ -6696,12 +6802,13 @@ const MSG = {
                             : modoT === "mixto" ? (L ? "Reservas de temporada alta: " + rango : "High-season bookings: " + rango)
                             : (L ? "Reservas de Navidad y Fin de Año: " + rango : "Christmas & New Year bookings: " + rango);
       P.innerHTML = pocos ? (L
-        ? "Para estas fechas <b>quedan pocos espacios</b> y confirmamos cada reserva de forma personal para asegurarle su unidad y su chofer. Escríbanos por WhatsApp con un solo clic: el mensaje ya incluye todos los datos de su viaje. Le respondemos a la mayor brevedad con la disponibilidad y el enlace de pago, para dejar su traslado asegurado."
-        : "<b>Only a few spots are left</b> for these dates, and we confirm each booking personally to secure your vehicle and driver. Message us on WhatsApp with a single tap: the message already includes every detail of your trip. We will reply promptly with availability and the payment link, so your transfer is secured.")
+        ? "Para estas fechas <b>quedan pocos espacios</b> y le cotizamos de forma personal por WhatsApp, para asegurarle su unidad y su chofer. Escríbanos con un solo clic: el mensaje ya incluye los datos de su viaje. Le respondemos a la mayor brevedad con la disponibilidad, el precio y el enlace de pago."
+        : "<b>Only a few spots are left</b> for these dates, and we quote each trip personally on WhatsApp to secure your vehicle and driver. Message us with a single tap: the message already includes your trip details. We will reply promptly with availability, the price and the payment link.")
         : L
         ? (modoT === "mixto" ? "En temporada alta" : "Durante Navidad y Fin de Año") + " <b>confirmamos cada reserva de forma personal</b> para asegurarle su unidad y su chofer. Escríbanos por WhatsApp con un solo clic: el mensaje ya incluye todos los datos de su viaje. Le respondemos a la mayor brevedad con la disponibilidad y el enlace de pago, para dejar su traslado asegurado."
         : (modoT === "mixto" ? "In high season" : "Over Christmas and New Year") + " <b>we confirm each booking personally</b> to secure your vehicle and driver. Message us on WhatsApp with a single tap: the message already includes every detail of your trip. We will reply promptly with availability and the payment link, so your transfer is secured.";
-      W.textContent = L ? "Asegurar mi traslado por WhatsApp" : "Secure my transfer on WhatsApp";
+      if(pocos) W.innerHTML = WA_SVG + "<span>" + (L ? "Cotizar por WhatsApp" : "Get a quote on WhatsApp") + "</span>";
+      else W.textContent = L ? "Asegurar mi traslado por WhatsApp" : "Secure my transfer on WhatsApp";
       W.href = waLink(orderText(null, { temporada: rango, tipo: modoT }));
       G.hidden = true;
       if(lleno){
@@ -6931,6 +7038,7 @@ const MSG = {
       if(l === "es"){ if(el.dataset.es) el.textContent = el.dataset.es; }
       else { if(!el.dataset.es) el.dataset.es = el.textContent; if(I18N.en[k]) el.textContent = I18N.en[k]; }
     });
+    if(window.teFechas) teFechas(l);
     // enlaces de rutas y hoteles de la portada: nombre en el idioma del visitante
     $$(".xl-grid a[data-es]").forEach(el => { if(!el.dataset.en) el.dataset.en = el.textContent; el.textContent = l === "es" ? el.dataset.es : el.dataset.en; });
     $$("[data-i18n-ph]").forEach(el => {
